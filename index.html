@@ -148,8 +148,10 @@
     max-width:520px;margin:0 auto;box-shadow:0 0 0 rgba(31,36,55,0)}
   .sheet.show{transform:translateY(0);box-shadow:0 -8px 40px rgba(31,36,55,.15)}
   .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-1)}
-  .xbtn{border:none;background:transparent;width:44px;height:44px;margin:0 -12px 0 var(--sp-1);padding:0;flex:0 0 auto;
+  .xbtn{border:none;background:transparent;width:44px;height:44px;margin:0 -6px 0 var(--sp-1);padding:0;flex:0 0 auto;position:relative;
     display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:20px;cursor:pointer}
+  .xbtn::before{content:"";position:absolute;top:6px;left:6px;width:32px;height:32px;border-radius:9px;background:var(--bg)}
+  .xbtn .ico{position:relative}
   .sheet .date-lab{font-size:var(--fs-md);font-weight:800;letter-spacing:-.3px;text-align:left}
   .field-lab{font-size:var(--fs-sm);font-weight:500;color:var(--sub);margin-bottom:var(--sp-1)}
   .w-input{display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:14px;
@@ -354,7 +356,7 @@
   <button class="srow" id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
   <button class="srow" id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
   <button class="srow" id="shiftUndoBtn">옮기기 되돌리기</button>
-  <div class="ver">v1.0.6</div>
+  <div class="ver">v1.0.7</div>
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
