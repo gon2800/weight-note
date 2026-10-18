@@ -178,18 +178,16 @@
   .btn.save{background:var(--accent);color:#fff}
   .btn.del{background:var(--bg);color:var(--drink);flex:0 0 96px}
 
-  .menu{position:fixed;inset:0;z-index:22;pointer-events:none}
-  .menu.show{pointer-events:auto}
-  .menu .mbd{position:absolute;inset:0;background:rgba(20,22,35,.4);opacity:0;transition:opacity .2s}
-  .menu.show .mbd{opacity:1}
-  .menu .mpanel{position:absolute;right:16px;top:56px;background:var(--card);border-radius:16px;
-    box-shadow:var(--shadow);padding:6px;min-width:180px;transform:scale(.9);opacity:0;
-    transform-origin:top right;transition:.15s}
-  .menu.show .mpanel{transform:scale(1);opacity:1}
-  .menu .mpanel button{display:block;width:100%;text-align:left;border:none;background:transparent;
-    padding:12px 16px;font-size:var(--fs-sm);font-weight:600;color:var(--ink);border-radius:10px;cursor:pointer}
-  .menu .mpanel button:active{background:var(--bg)}
-  .menu .mpanel .ver{padding:8px 16px 4px;font-size:var(--fs-xs);color:var(--sub);text-align:right}
+  .set{max-height:92vh;overflow-y:auto}
+  .set .grp{font-size:var(--fs-xs);font-weight:700;color:var(--sub);margin:var(--sp-2) 4px var(--sp-1)}
+  .set .grp:first-of-type{margin-top:0}
+  .set .srow{display:block;width:100%;text-align:left;border:none;background:var(--bg);border-radius:14px;
+    padding:14px 16px;margin-bottom:var(--sp-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink);cursor:pointer}
+  .set .srow:active{background:var(--line)}
+  .set .srow[hidden]{display:none}
+  .set .srow:disabled{opacity:.5;cursor:default}
+  .set .srow .msub{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin-top:2px}
+  .set .ver{margin-top:var(--sp-1);font-size:var(--fs-xs);color:var(--sub);text-align:right}
   .imp{max-height:92vh;overflow-y:auto}
   .imp .hint{font-size:var(--fs-sm);color:var(--sub);line-height:1.5;margin:-8px 0 var(--sp-2);text-align:center}
   .imp textarea{width:100%;height:120px;border:2px solid transparent;background:var(--bg);border-radius:14px;
@@ -202,8 +200,6 @@
   .imp .pv .warn{font-size:var(--fs-xs);font-weight:500;color:var(--drink);display:block;padding-top:6px}
   .imp .btn:disabled{opacity:.4;cursor:default}
   .field-lab .dgray{font-size:var(--fs-xs);font-weight:500;color:#A4A9BD;margin-left:4px}
-  .menu .mpanel button .msub{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin-top:2px}
-  .menu .mpanel button:disabled{opacity:.5;cursor:default}
   .dlg{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:var(--sp-3);background:rgba(20,22,35,.45)}
   .dlg.show{display:flex}
   .dlg .box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--sp-3) var(--sp-2) var(--sp-2);width:100%;max-width:340px}
@@ -224,7 +220,7 @@
       <img class="logo" src="icon-192.png" alt="체중 노트">
       <h1>My Weight</h1>
     </div>
-    <button class="iconbtn" id="menuBtn" aria-label="메뉴"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+    <button class="iconbtn" id="menuBtn" aria-label="설정"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
   <div class="card wsum">
@@ -347,30 +343,53 @@
     <p>체중은 항상 입력한 날짜로 저장돼요.<br>음주·식사를 적는 날짜만 달라져요.</p>
     <button class="opt" data-b="morning">다음 날 아침에 기록 (어제 것)<small>10/7에 입력하면 음주·식사는 10/6에 저장</small></button>
     <button class="opt" data-b="night">그날 밤에 기록 (오늘 것)<small>입력한 날짜에 그대로 저장</small></button>
-    <p id="basisNote" style="margin:var(--sp-1) 0 0;font-size:var(--fs-xs)">‘다음 날 아침’을 고르면, 이미 쌓인 기록은 ⋯ 메뉴의 ‘하루 앞으로 옮기기’로 한 번 옮겨 주세요.</p>
+    <p id="basisNote" style="margin:var(--sp-1) 0 0;font-size:var(--fs-xs)">‘다음 날 아침’을 고르면, 이미 쌓인 기록은 설정의 ‘하루 앞으로 옮기기’로 한 번 옮겨 주세요.</p>
     <button class="close" id="basisClose">닫기</button>
   </div>
 </div>
 
-<div class="menu" id="menu">
-  <div class="mbd"></div>
-  <div class="mpanel">
-    <button id="installBtn" style="display:none">홈 화면에 추가</button>
-    <button id="exportBtn">데이터 백업 (내보내기)</button>
-    <button id="importBtn">데이터 복원 (불러오기)</button>
-    <button id="csvBtn">옛 기록 가져오기</button>
-    <button id="undoImpBtn">가져오기 되돌리기</button>
-    <button id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
-    <button id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
-    <button id="shiftUndoBtn">옮기기 되돌리기</button>
-    <div class="ver">v1.0.2</div>
-  </div>
+<div class="backdrop" id="setBd"></div>
+<div class="sheet set" id="setSheet" role="dialog" aria-label="설정">
+  <div class="handle"></div>
+  <div class="date-lab">설정</div>
+  <button class="srow" id="installBtn" style="display:none">홈 화면에 추가</button>
+  <div class="grp">데이터</div>
+  <button class="srow" id="exportBtn">데이터 백업 (내보내기)</button>
+  <button class="srow" id="importBtn">데이터 복원 (불러오기)</button>
+  <button class="srow" id="csvBtn">옛 기록 가져오기</button>
+  <button class="srow" id="undoImpBtn">가져오기 되돌리기</button>
+  <div class="grp">음주·식사 기록</div>
+  <button class="srow" id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
+  <button class="srow" id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
+  <button class="srow" id="shiftUndoBtn">옮기기 되돌리기</button>
+  <div class="ver">v1.0.3</div>
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
 <script>
 const KEY="weightNote.v1";
 let data=load();
+/* ---------- 뒤로가기: 화면 위에 뜨는 창은 열 때 히스토리를 하나 쌓고, 뒤로가기(popstate)가 맨 위 창만 닫는다 ---------- */
+// X·바깥 터치·저장 등으로 닫을 때도 history.back()을 거쳐 같은 길로 닫아서, 기록이 쌓여 남지 않는다.
+const ovStack=[]; let ovAfter=null;
+function ovOpen(id,show,hide,keep){
+  if(ovStack.some(o=>o.id===id)) return;
+  show(); ovStack.push({id,hide,keep,closing:false}); history.pushState({ov:id},"");
+}
+function ovClose(id){
+  const t=ovStack[ovStack.length-1];
+  if(t&&t.id===id){ if(!t.closing){ t.closing=true; history.back(); } return; }
+  const i=ovStack.findIndex(o=>o.id===id);
+  if(i>=0){ ovStack[i].hide(); ovStack.splice(i,1); }
+}
+window.addEventListener("popstate",()=>{
+  const t=ovStack[ovStack.length-1];
+  if(!t) return; // 열린 창이 없으면 개입하지 않는다(홈에서는 그대로 앱 종료)
+  if(t.keep&&t.keep()){ t.closing=false; history.pushState({ov:t.id},""); return; }
+  ovStack.pop(); t.hide();
+  const f=ovAfter; ovAfter=null; if(f) f();
+});
+if(history.state&&history.state.ov) history.replaceState(null,""); // 새로고침 뒤 남은 표시 정리
 let view=new Date(); view.setDate(1);
 let selKey=null, selAKey=null, selRate=null, selDrink=null;
 const BASIS_KEY="weightNote.drinkBasis"; // "morning"(다음 날 아침, 어제 것) | "night"(그날 밤)
@@ -469,14 +488,17 @@ function openSheet(k){
     document.getElementById("labDrink").textContent="음주 여부";
   }
   document.getElementById("delBtn").style.display=(rec.w!=null||arec.f||normalizeDrink(arec.a)!==null)?"block":"none";
-  document.getElementById("backdrop").classList.add("show");
-  document.getElementById("sheet").classList.add("show");
+  ovOpen("sheet",()=>{
+    document.getElementById("backdrop").classList.add("show");
+    document.getElementById("sheet").classList.add("show");
+  },hideSheet);
   setTimeout(()=>{ wDigits[0].focus(); }, 300);
 }
-function closeSheet(){
+function hideSheet(){
   document.getElementById("backdrop").classList.remove("show");
   document.getElementById("sheet").classList.remove("show");
 }
+function closeSheet(){ ovClose("sheet"); }
 function paintRate(){
   document.querySelectorAll("#rate button").forEach(b=>b.classList.toggle("sel", b.dataset.v===selRate));
 }
@@ -903,18 +925,25 @@ document.getElementById("nextBtn").onclick=()=>{ view.setMonth(view.getMonth()+1
 document.getElementById("todayBtn").onclick=()=>{ view=new Date(); view.setDate(1); renderCalendar(); openSheet(todayKey()); };
 
 /* ---------- 메뉴 / 백업 ---------- */
-const menu=document.getElementById("menu");
-document.getElementById("menuBtn").onclick=()=>menu.classList.add("show");
-menu.querySelector(".mbd").onclick=()=>menu.classList.remove("show");
+const setBd=document.getElementById("setBd"), setSheet=document.getElementById("setSheet");
+function hideSettings(){ setBd.classList.remove("show"); setSheet.classList.remove("show"); }
+function closeSettings(){ ovClose("settings"); }
+// 설정을 닫은 다음(뒤로가기 처리가 끝난 뒤)에 다른 창을 연다. 닫는 도중에 열면 새 창이 같이 닫혀 버린다.
+function closeSettingsThen(fn){ ovAfter=fn; closeSettings(); }
+document.getElementById("menuBtn").onclick=()=>{
+  paintUndo(); paintBasisSub(); paintShift();
+  ovOpen("settings",()=>{ setBd.classList.add("show"); setSheet.classList.add("show"); },hideSettings);
+};
+setBd.onclick=closeSettings;
 document.getElementById("exportBtn").onclick=()=>{
-  menu.classList.remove("show");
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
   a.download="weight-note-"+todayKey()+".json";
   a.click(); URL.revokeObjectURL(a.href);
+  closeSettings();
 };
-document.getElementById("importBtn").onclick=()=>{ menu.classList.remove("show"); document.getElementById("fileInput").click(); };
+document.getElementById("importBtn").onclick=()=>{ document.getElementById("fileInput").click(); closeSettings(); };
 document.getElementById("fileInput").onchange=e=>{
   const f=e.target.files[0]; if(!f)return;
   const r=new FileReader();
@@ -971,16 +1000,18 @@ function impRender(){
   document.getElementById("impGo").disabled=p.add.length===0;
 }
 function openImport(){
-  menu.classList.remove("show");
   impText.value=""; impRender();
-  document.getElementById("impBd").classList.add("show");
-  document.getElementById("impSheet").classList.add("show");
+  ovOpen("import",()=>{
+    document.getElementById("impBd").classList.add("show");
+    document.getElementById("impSheet").classList.add("show");
+  },hideImport);
 }
-function closeImport(){
+function hideImport(){
   document.getElementById("impBd").classList.remove("show");
   document.getElementById("impSheet").classList.remove("show");
 }
-document.getElementById("csvBtn").onclick=openImport;
+function closeImport(){ ovClose("import"); }
+document.getElementById("csvBtn").onclick=()=>closeSettingsThen(openImport);
 document.getElementById("impBd").onclick=closeImport;
 document.getElementById("impCancel").onclick=closeImport;
 impText.addEventListener("input",impRender);
@@ -998,13 +1029,13 @@ document.getElementById("impGo").onclick=()=>{
   localStorage.setItem(BACKUP_KEY,JSON.stringify({at:new Date().toISOString(),raw:localStorage.getItem(KEY)}));
   p.add.forEach(r=>{ if(!data.entries[r.k]) data.entries[r.k]=r.rec; }); // 기존 날짜는 절대 덮어쓰지 않음
   save(); renderCalendar(); renderChart(); closeImport();
-  alert(p.add.length+"건을 추가했어요. (건너뜀 "+p.skip+"건)\n마음에 안 들면 ⋯ 메뉴의 '가져오기 되돌리기'를 누르세요.");
+  alert(p.add.length+"건을 추가했어요. (건너뜀 "+p.skip+"건)\n마음에 안 들면 설정의 '가져오기 되돌리기'를 누르세요.");
 };
 function paintUndo(){
   document.getElementById("undoImpBtn").style.opacity=localStorage.getItem(BACKUP_KEY)?"1":".4";
 }
 document.getElementById("undoImpBtn").onclick=()=>{
-  menu.classList.remove("show");
+  closeSettings();
   let b=null; try{ b=JSON.parse(localStorage.getItem(BACKUP_KEY)); }catch(e){}
   if(!b){ alert("되돌릴 가져오기 기록이 없어요."); return; }
   if(!confirm("마지막 가져오기 직전 상태로 되돌릴까요?\n그 뒤에 입력한 기록도 함께 사라지고, 되돌리기는 한 번만 할 수 있어요.")) return;
@@ -1013,24 +1044,25 @@ document.getElementById("undoImpBtn").onclick=()=>{
   data=load(); renderCalendar(); renderChart();
   alert("가져오기 전 상태로 되돌렸어요.");
 };
-document.getElementById("menuBtn").addEventListener("click",paintUndo);
 
 /* ---------- 음주·식사 기록 기준 설정 ---------- */
 const basisDlg=document.getElementById("basisDlg");
 function paintBasisSub(){
   document.getElementById("basisSub").textContent=localStorage.getItem(BASIS_KEY)===null?"아직 안 정함 (그날 밤으로 동작)":(basis()==="morning"?"다음 날 아침에 기록 (어제 것)":"그날 밤에 기록 (오늘 것)");
 }
+let basisFirst=false; // 처음 한 번 묻는 중에는 뒤로가기로 닫히지 않는다(고를 때까지 유지)
 function openBasis(first){
-  menu.classList.remove("show");
+  basisFirst=first;
   basisDlg.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",!first&&localStorage.getItem(BASIS_KEY)!==null&&b.dataset.b===basis()));
   document.getElementById("basisClose").style.display=first?"none":"block";
-  basisDlg.classList.add("show");
+  ovOpen("basis",()=>basisDlg.classList.add("show"),()=>basisDlg.classList.remove("show"),()=>basisFirst);
 }
+function closeBasis(){ basisFirst=false; ovClose("basis"); }
 basisDlg.querySelectorAll(".opt").forEach(b=>{
-  b.onclick=()=>{ localStorage.setItem(BASIS_KEY,b.dataset.b); basisDlg.classList.remove("show"); paintBasisSub(); };
+  b.onclick=()=>{ localStorage.setItem(BASIS_KEY,b.dataset.b); closeBasis(); paintBasisSub(); };
 });
-document.getElementById("basisClose").onclick=()=>basisDlg.classList.remove("show");
-document.getElementById("basisBtn").onclick=()=>openBasis(false);
+document.getElementById("basisClose").onclick=closeBasis;
+document.getElementById("basisBtn").onclick=()=>closeSettingsThen(()=>openBasis(false));
 
 /* ---------- 기존 음주·식사 기록 하루 앞으로 옮기기 (일회성) ---------- */
 const SHIFT_BACKUP_KEY="weightNote.v1.shiftBackup", SHIFT_DONE_KEY="weightNote.v1.shiftDone";
@@ -1055,13 +1087,13 @@ function shiftPlan(){
 const dmd=k=>{ const [,m,d]=k.split("-").map(Number); return m+"/"+d; };
 function shiftDone(){ return localStorage.getItem(SHIFT_DONE_KEY)==="1"; }
 function paintShift(){
-  const b=document.getElementById("shiftBtn"), done=shiftDone();
-  b.disabled=done;
-  b.innerHTML=done?'기존 음주·식사 기록 하루 앞으로 옮기기<span class="msub">완료됨</span>':"기존 음주·식사 기록 하루 앞으로 옮기기";
+  // 되돌리기는 옮기기 직전 저장본으로 통째로 복원한다(그 뒤 입력한 기록도 사라짐). 그래서 옮긴 뒤에는 두 메뉴를 모두 숨긴다.
+  const done=shiftDone();
+  document.getElementById("shiftBtn").hidden=done;
+  document.getElementById("shiftUndoBtn").hidden=done;
   document.getElementById("shiftUndoBtn").style.opacity=localStorage.getItem(SHIFT_BACKUP_KEY)?"1":".4";
 }
 function openShift(){
-  menu.classList.remove("show");
   const p=shiftPlan(), ex=p.move.slice(-3).reverse();
   document.getElementById("shHint").textContent="체중은 옮기지 않아요. 음주·식사 값만 하루 앞 날짜로 가요.";
   document.getElementById("shPv").innerHTML=
@@ -1071,14 +1103,17 @@ function openShift(){
        (data.entries[k].f in FOOD_LV)?"식사 "+data.entries[k].f:""].filter(Boolean).join(" · ")+'</span></div>').join("")+
     (p.skip?'<span class="warn">옮길 자리에 이미 값이 있어 건너뛰는 기록 '+p.skip+'건</span>':"");
   document.getElementById("shGo").disabled=p.move.length===0;
-  document.getElementById("shBd").classList.add("show");
-  document.getElementById("shSheet").classList.add("show");
+  ovOpen("shift",()=>{
+    document.getElementById("shBd").classList.add("show");
+    document.getElementById("shSheet").classList.add("show");
+  },hideShift);
 }
-function closeShift(){
+function hideShift(){
   document.getElementById("shBd").classList.remove("show");
   document.getElementById("shSheet").classList.remove("show");
 }
-document.getElementById("shiftBtn").onclick=openShift;
+function closeShift(){ ovClose("shift"); }
+document.getElementById("shiftBtn").onclick=()=>closeSettingsThen(openShift);
 document.getElementById("shBd").onclick=closeShift;
 document.getElementById("shCancel").onclick=closeShift;
 document.getElementById("shGo").onclick=()=>{
@@ -1090,10 +1125,10 @@ document.getElementById("shGo").onclick=()=>{
   vals.forEach(v=>patchEntry(prevKey(v.k),{a:normalizeDrink(v.a),f:(v.f in FOOD_LV)?v.f:null}));
   localStorage.setItem(SHIFT_DONE_KEY,"1");
   save(); renderCalendar(); renderChart(); closeShift(); paintShift();
-  alert(p.move.length+"건을 하루 앞으로 옮겼어요. (건너뜀 "+p.skip+"건)\n마음에 안 들면 ⋯ 메뉴의 '옮기기 되돌리기'를 누르세요.");
+  alert(p.move.length+"건을 하루 앞으로 옮겼어요. (건너뜀 "+p.skip+"건)");
 };
 document.getElementById("shiftUndoBtn").onclick=()=>{
-  menu.classList.remove("show");
+  closeSettings();
   let b=null; try{ b=JSON.parse(localStorage.getItem(SHIFT_BACKUP_KEY)); }catch(e){}
   if(!b){ alert("되돌릴 옮기기 기록이 없어요."); return; }
   if(!confirm("옮기기 직전 상태로 되돌릴까요?\n그 뒤에 입력한 기록도 함께 사라져요.")) return;
@@ -1102,7 +1137,6 @@ document.getElementById("shiftUndoBtn").onclick=()=>{
   data=load(); renderCalendar(); renderChart(); paintShift();
   alert("옮기기 전 상태로 되돌렸어요. 이제 다시 옮길 수 있어요.");
 };
-document.getElementById("menuBtn").addEventListener("click",()=>{ paintBasisSub(); paintShift(); });
 paintBasisSub(); paintShift();
 if(localStorage.getItem(BASIS_KEY)===null) openBasis(true); // 처음 한 번만 묻는다
 
@@ -1125,7 +1159,7 @@ window.addEventListener("beforeinstallprompt",e=>{
   if(!isStandalone()) installBtn.style.display="block";
 });
 installBtn.onclick=async()=>{
-  menu.classList.remove("show");
+  closeSettings();
   if(!deferredPrompt) return;
   deferredPrompt.prompt();
   await deferredPrompt.userChoice;
