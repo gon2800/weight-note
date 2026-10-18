@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#5B54E8">
+<meta name="theme-color" content="#F5F6FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="My Weight">
@@ -72,18 +72,18 @@
     border:1px solid transparent;transition:background .12s}
   .cell.empty{cursor:default}
   .cell:active{background:var(--bg)}
-  .cell .d{font-size:var(--fs-md);font-weight:700;color:var(--ink);line-height:1}
+  .cell .d{font-size:var(--fs-md);font-weight:600;color:var(--ink);line-height:1}
   .cell.sun .d{color:#E9698A}
   .cell.has{background:#ECEBFD}
-  .cell.today{background:var(--accent);}
-  .cell.today .d{color:#fff}
+  .cell.today{background:#fff;border:2px solid var(--accent)}
+  .cell.today.has{background:#ECEBFD}
+  .cell.today .d{color:var(--accent)}
   .cell .w{font-size:var(--fs-xs);font-weight:700;color:var(--accent);margin-top:3px}
-  .cell.today .w{color:#fff}
 
-  .seg{display:flex;padding:0;gap:var(--sp-1);margin:0 0 var(--sp-1)}
-  .seg button{flex:1;border:2px solid transparent;background:var(--card);padding:9px 0;border-radius:12px;
-    box-shadow:var(--shadow);font-size:var(--fs-sm);font-weight:700;color:var(--sub);cursor:pointer}
-  .seg button.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  .seg{display:flex;gap:2px;padding:2px;margin:0 0 var(--sp-2);background:#EEF0F5;border-radius:12px}
+  .seg button{flex:1;border:none;background:transparent;height:32px;border-radius:10px;
+    font-size:var(--fs-sm);font-weight:600;color:var(--sub);cursor:pointer}
+  .seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(31,36,55,.1)}
 
   .card-title{font-size:var(--fs-md);font-weight:800;letter-spacing:-.3px;margin:2px 2px var(--sp-1)}
   .sum3,.sum2{display:flex;margin-bottom:var(--sp-1)}
@@ -93,13 +93,14 @@
   .sum-tile .lab{font-size:var(--fs-xs);color:var(--sub);font-weight:500}
   .sum-tile .val{font-size:var(--fs-lg);font-weight:800;white-space:nowrap;line-height:1.2}
   .sum-tile .val small{font-size:var(--fs-xs);color:var(--sub);font-weight:500}
-  .wsum{padding-top:var(--sp-2)}
-  .wsum .sum3{margin-bottom:2px}
   .card-title small{font-size:var(--fs-sm);font-weight:500;color:var(--sub);letter-spacing:-.2px}
   .chart-box{width:100%}
   .title-val{font-size:var(--fs-lg);font-weight:800;color:var(--accent);line-height:1.2}
   .title-val small{font-size:var(--fs-xs);font-weight:500;color:var(--sub)}
-  .wcard{padding-top:var(--sp-1);padding-bottom:var(--sp-1)}
+  .wcard{padding-bottom:var(--sp-1)}
+  .wcard .sum3{margin-bottom:var(--sp-1)}
+  .mix-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:var(--sp-1);row-gap:2px}
+  .mix-sub{margin-left:auto;font-size:var(--fs-sm);font-weight:500;color:var(--sub);letter-spacing:-.2px;text-align:right}
   .ins-toggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:none;background:none;
     border-top:1px solid var(--line);margin-top:var(--sp-1);padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;
     color:var(--accent);cursor:pointer;font-family:inherit}
@@ -223,16 +224,6 @@
     <button class="iconbtn" id="menuBtn" aria-label="설정"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 
-  <div class="card wsum">
-    <div class="sum3">
-      <div class="sum-tile"><span class="lab" id="wLabLast">현재</span><span class="val tabnum" id="wLast">–</span></div>
-      <div class="sum-tile"><span class="lab" id="wLabAvg">1개월 평균</span><span class="val tabnum" id="wAvg">–</span></div>
-      <div class="sum-tile"><span class="lab" id="wLabChange">1개월 간</span><span class="val tabnum" id="wChange">–</span></div>
-    </div>
-    <button class="ins-toggle" id="insToggle" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span id="insToggleTxt">분석·인사이트 보기</span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-    <div class="ins-body" id="insBody" hidden></div>
-  </div>
-
   <div class="card">
     <div class="cal-head">
       <div class="cal-title" id="calTitle">2026 / 07</div>
@@ -248,20 +239,26 @@
     <div class="grid" id="grid"></div>
   </div>
 
-  <div class="seg" id="seg">
-    <button data-p="7">1주</button>
-    <button data-p="31" class="on">1개월</button>
-    <button data-p="183">6개월</button>
-    <button data-p="0">전체</button>
-  </div>
-
   <div class="card wcard">
-    <div class="card-title" style="margin-bottom:0;display:flex;justify-content:space-between;align-items:baseline">체중</div>
+    <div class="card-title">체중</div>
+    <div class="seg" id="seg">
+      <button data-p="7">1주</button>
+      <button data-p="31" class="on">1개월</button>
+      <button data-p="183">6개월</button>
+      <button data-p="0">전체</button>
+    </div>
+    <div class="sum3">
+      <div class="sum-tile"><span class="lab" id="wLabLast">현재</span><span class="val tabnum" id="wLast">–</span></div>
+      <div class="sum-tile"><span class="lab" id="wLabAvg">1개월 평균</span><span class="val tabnum" id="wAvg">–</span></div>
+      <div class="sum-tile"><span class="lab" id="wLabChange">1개월 간</span><span class="val tabnum" id="wChange">–</span></div>
+    </div>
     <div class="chart-box" id="weightBox"></div>
+    <button class="ins-toggle" id="insToggle" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span id="insToggleTxt">분석·인사이트 보기</span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="ins-body" id="insBody" hidden></div>
   </div>
 
   <div class="card">
-    <div class="card-title" id="mixTitle">음주·식사</div>
+    <div class="card-title mix-title"><span>음주·식사</span><span class="mix-sub" id="mixSub"></span></div>
     <div class="chart-box" id="mixBox"></div>
     <div class="legend">
       <span class="cap">음주</span>
@@ -362,7 +359,7 @@
   <button class="srow" id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
   <button class="srow" id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
   <button class="srow" id="shiftUndoBtn">옮기기 되돌리기</button>
-  <div class="ver">v1.0.3</div>
+  <div class="ver">v1.0.4</div>
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
@@ -826,7 +823,7 @@ function renderMix(days){
   });
   const pct=(c,t)=>" ("+(t?Math.round(c/t*100)+"%":"-")+")";
   secT={drink:{b:"음주 "+dDrink+"일",n:pct(dDrink,dIn)},food:{b:"과식 "+fHi+"일",n:pct(fHi,fIn)}};
-  setText("mixTitle","음주·식사 <small>(기록 "+anyRec+"일 / 경과 "+days.length+"일)</small>");
+  setText("mixSub",PERIOD_LABEL[period]+" · "+days.length+"일 중 "+anyRec+"일 기록");
 
   const box=document.getElementById("mixBox");
   if(period>0&&period<=31) box.innerHTML=heatmapHTML(days,tk);
