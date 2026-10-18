@@ -147,8 +147,10 @@
     transform:translateY(100%);transition:transform .25s cubic-bezier(.32,.72,0,1),box-shadow .25s;z-index:21;
     max-width:520px;margin:0 auto;box-shadow:0 0 0 rgba(31,36,55,0)}
   .sheet.show{transform:translateY(0);box-shadow:0 -8px 40px rgba(31,36,55,.15)}
-  .handle{width:40px;height:4px;background:var(--line);border-radius:3px;margin:var(--sp-1) auto var(--sp-2)}
-  .sheet .date-lab{font-size:var(--fs-md);font-weight:800;letter-spacing:-.3px;margin-bottom:var(--sp-2);text-align:center}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-1)}
+  .xbtn{border:none;background:transparent;width:44px;height:44px;margin:0 -12px 0 var(--sp-1);padding:0;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:20px;cursor:pointer}
+  .sheet .date-lab{font-size:var(--fs-md);font-weight:800;letter-spacing:-.3px;text-align:left}
   .field-lab{font-size:var(--fs-sm);font-weight:500;color:var(--sub);margin-bottom:var(--sp-1)}
   .w-input{display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:14px;
     padding:0 var(--sp-2);margin-bottom:var(--sp-3);border:2px solid transparent;gap:2px;overflow:hidden}
@@ -179,7 +181,6 @@
 
   .set{max-height:92vh;overflow-y:auto}
   .set .grp{font-size:var(--fs-xs);font-weight:700;color:var(--sub);margin:var(--sp-2) 4px var(--sp-1)}
-  .set .grp:first-of-type{margin-top:0}
   .set .srow{display:block;width:100%;text-align:left;border:none;background:var(--bg);border-radius:14px;
     padding:14px 16px;margin-bottom:var(--sp-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink);cursor:pointer}
   .set .srow:active{background:var(--line)}
@@ -188,7 +189,7 @@
   .set .srow .msub{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin-top:2px}
   .set .ver{margin-top:var(--sp-1);font-size:var(--fs-xs);color:var(--sub);text-align:right}
   .imp{max-height:92vh;overflow-y:auto}
-  .imp .hint{font-size:var(--fs-sm);color:var(--sub);line-height:1.5;margin:-8px 0 var(--sp-2);text-align:center}
+  .imp .hint{font-size:var(--fs-sm);color:var(--sub);line-height:1.5;margin:0 0 var(--sp-2);text-align:center}
   .imp textarea{width:100%;height:120px;border:2px solid transparent;background:var(--bg);border-radius:14px;
     padding:12px;font:var(--fs-sm)/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);resize:none;outline:none;margin-bottom:var(--sp-1)}
   .imp textarea:focus{border-color:var(--accent)}
@@ -277,8 +278,7 @@
 
 <div class="backdrop" id="backdrop"></div>
 <div class="sheet" id="sheet">
-  <div class="handle"></div>
-  <div class="date-lab" id="sheetDate">2026년 7월 28일</div>
+  <div class="sheet-head"><div class="date-lab" id="sheetDate">2026년 7월 28일</div><button class="xbtn" id="sheetX" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <div class="field-lab">오늘의 체중</div>
   <div class="w-input" id="wInput">
     <input id="wD1" class="wdigit" type="tel" inputmode="numeric" maxlength="1" placeholder="0" aria-label="체중 십의 자리">
@@ -307,8 +307,7 @@
 
 <div class="backdrop" id="impBd"></div>
 <div class="sheet imp" id="impSheet">
-  <div class="handle"></div>
-  <div class="date-lab">옛 기록 가져오기</div>
+  <div class="sheet-head"><div class="date-lab">옛 기록 가져오기</div><button class="xbtn" id="impX" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <div class="hint">한 줄에 하나씩: 날짜,체중,음주<br>예) 2025-07-03,88.6,1 (음주 1 = 마심, 비우면 기록 안 함)</div>
   <textarea id="impText" placeholder="date,weight,drink&#10;2025-07-03,88.6,1" spellcheck="false"></textarea>
   <button class="btn alt" id="impFileBtn">CSV 파일 선택</button>
@@ -322,8 +321,7 @@
 
 <div class="backdrop" id="shBd"></div>
 <div class="sheet imp" id="shSheet">
-  <div class="handle"></div>
-  <div class="date-lab">기존 기록 하루 앞으로 옮기기</div>
+  <div class="sheet-head"><div class="date-lab">기존 기록 하루 앞으로 옮기기</div><button class="xbtn" id="shX" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <div class="hint" id="shHint"></div>
   <div class="pv" id="shPv"></div>
   <div class="actions">
@@ -345,8 +343,7 @@
 
 <div class="backdrop" id="setBd"></div>
 <div class="sheet set" id="setSheet" role="dialog" aria-label="설정">
-  <div class="handle"></div>
-  <div class="date-lab">설정</div>
+  <div class="sheet-head"><div class="date-lab">설정</div><button class="xbtn" id="setX" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <button class="srow" id="installBtn" style="display:none">홈 화면에 추가</button>
   <div class="grp">데이터</div>
   <button class="srow" id="exportBtn">데이터 백업 (내보내기)</button>
@@ -357,7 +354,7 @@
   <button class="srow" id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
   <button class="srow" id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
   <button class="srow" id="shiftUndoBtn">옮기기 되돌리기</button>
-  <div class="ver">v1.0.5</div>
+  <div class="ver">v1.0.6</div>
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
@@ -517,6 +514,7 @@ document.getElementById("delBtn").onclick=()=>{
   patchEntry(selKey,{w:null}); patchEntry(selAKey,{f:null,a:null}); save(); closeSheet(); renderCalendar(); renderChart();
 };
 document.getElementById("backdrop").onclick=closeSheet;
+document.getElementById("sheetX").onclick=closeSheet;
 document.getElementById("wInput").addEventListener("click",()=>{ wDigits[0].focus(); });
 
 /* ---------- 통계 (체중 카드 + 음주·식사 카드) ---------- */
@@ -930,6 +928,7 @@ document.getElementById("menuBtn").onclick=()=>{
   ovOpen("settings",()=>{ setBd.classList.add("show"); setSheet.classList.add("show"); },hideSettings);
 };
 setBd.onclick=closeSettings;
+document.getElementById("setX").onclick=closeSettings;
 document.getElementById("exportBtn").onclick=()=>{
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const a=document.createElement("a");
@@ -1008,6 +1007,7 @@ function hideImport(){
 function closeImport(){ ovClose("import"); }
 document.getElementById("csvBtn").onclick=()=>closeSettingsThen(openImport);
 document.getElementById("impBd").onclick=closeImport;
+document.getElementById("impX").onclick=closeImport;
 document.getElementById("impCancel").onclick=closeImport;
 impText.addEventListener("input",impRender);
 document.getElementById("impFileBtn").onclick=()=>document.getElementById("csvFile").click();
@@ -1110,6 +1110,7 @@ function hideShift(){
 function closeShift(){ ovClose("shift"); }
 document.getElementById("shiftBtn").onclick=()=>closeSettingsThen(openShift);
 document.getElementById("shBd").onclick=closeShift;
+document.getElementById("shX").onclick=closeShift;
 document.getElementById("shCancel").onclick=closeShift;
 document.getElementById("shGo").onclick=()=>{
   const p=shiftPlan(); if(!p.move.length||shiftDone()) return;
