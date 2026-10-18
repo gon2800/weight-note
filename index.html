@@ -35,8 +35,6 @@
     font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
     font-size:var(--fs-sm); font-variant-numeric:tabular-nums; font-feature-settings:"tnum";
     background-color:var(--bg);
-    background-image:linear-gradient(180deg,rgba(91,84,232,.09) 0,rgba(91,84,232,0) 180px);
-    background-repeat:no-repeat; background-size:100% 180px;
     color:var(--ink);
     padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
     -webkit-font-smoothing:antialiased;
@@ -146,9 +144,9 @@
   .backdrop.show{opacity:1;pointer-events:auto}
   .sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);
     border-radius:24px 24px 0 0;padding:var(--sp-1) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom));
-    transform:translateY(100%);transition:transform .25s cubic-bezier(.32,.72,0,1);z-index:21;
-    max-width:520px;margin:0 auto;box-shadow:0 -8px 40px rgba(31,36,55,.15)}
-  .sheet.show{transform:translateY(0)}
+    transform:translateY(100%);transition:transform .25s cubic-bezier(.32,.72,0,1),box-shadow .25s;z-index:21;
+    max-width:520px;margin:0 auto;box-shadow:0 0 0 rgba(31,36,55,0)}
+  .sheet.show{transform:translateY(0);box-shadow:0 -8px 40px rgba(31,36,55,.15)}
   .handle{width:40px;height:4px;background:var(--line);border-radius:3px;margin:var(--sp-1) auto var(--sp-2)}
   .sheet .date-lab{font-size:var(--fs-md);font-weight:800;letter-spacing:-.3px;margin-bottom:var(--sp-2);text-align:center}
   .field-lab{font-size:var(--fs-sm);font-weight:500;color:var(--sub);margin-bottom:var(--sp-1)}
@@ -359,7 +357,7 @@
   <button class="srow" id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
   <button class="srow" id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
   <button class="srow" id="shiftUndoBtn">옮기기 되돌리기</button>
-  <div class="ver">v1.0.4</div>
+  <div class="ver">v1.0.5</div>
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
