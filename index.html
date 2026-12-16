@@ -860,6 +860,20 @@ function smoothPath(P,top,bottom){
   }
   return d;
 }
+/* 가로축: 선택 기간 안 첫 기록~마지막 기록이 양 끝. 기록 날짜가 하나뿐이면 앞뒤 하루씩. 체중·혈압 공용.
+   t0,t1: 첫·마지막 기록 위치(baseDt로부터 며칠째, 소수 가능). 돌려주는 x(t)는 SVG 좌표, labels는 날짜 3개(시작·중간·끝) */
+function axisX(t0,t1,baseDt,padL,iw,H){
+  let a=t0,b=t1;
+  if(Math.floor(t0)===Math.floor(t1)){ const c=(t0+t1)/2; a=c-1; b=c+1; }
+  const inset=5, x=t=>padL+inset+(iw-2*inset)*(t-a)/(b-a);
+  const seen=new Set(); let labels="";
+  [[a,"start"],[(a+b)/2,"middle"],[b,"end"]].forEach(([t,an])=>{
+    const dt=dayAt(baseDt,Math.floor(t+1e-9)), txt=(dt.getMonth()+1)+"/"+dt.getDate();
+    if(seen.has(txt)) return; seen.add(txt);
+    labels+='<text x="'+x(t).toFixed(1)+'" y="'+(H-3)+'" text-anchor="'+an+'" font-size="11" fill="#9AA0B8" font-weight="500">'+txt+'</text>';
+  });
+  return {x,labels};
+}
 const PERIOD_LABEL={7:"1주",31:"1개월",183:"6개월",0:"전체"};
 function renderWeight(days){
   setText("wLabChange",PERIOD_LABEL[period]+" 간");
@@ -881,8 +895,7 @@ function renderWeight(days){
 
   const W=340, H=140, padL=36, padR=10, iw=W-padL-padR;
   const top=22, bottom=H-38, ih=bottom-top;
-  const n=days.length;
-  const x=i=> n===1?padL+iw/2:padL+iw*i/(n-1);
+  const ax=axisX(first.i,last.i,days[0].dt,padL,iw,H), x=ax.x;
   const ws=pts.map(p=>p.w), mn=Math.min(...ws), mx=Math.max(...ws);
   const pad=Math.max(.2,(mx-mn)*.1), lo=mn-pad, hi=mx+pad;
   const y=v=> top+ih*(1-(v-lo)/(hi-lo));
@@ -916,16 +929,8 @@ function renderWeight(days){
           '<text x="'+tx.toFixed(1)+'" y="'+(py+off).toFixed(1)+'" text-anchor="middle" font-size="11" fill="#8A8F9E" font-weight="500" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+txt+'</text>';
   });
 
-  const idxs=n<=2?[0,n-1]:[0,Math.floor((n-1)/2),n-1];
-  let xlab="";
-  [...new Set(idxs)].forEach(i=>{
-    const dt=days[i].dt;
-    const anchor=i===0?"start":(i===n-1?"end":"middle");
-    xlab+='<text x="'+x(i).toFixed(1)+'" y="'+(H-3)+'" text-anchor="'+anchor+'" font-size="11" fill="#9AA0B8" font-weight="500">'+(dt.getMonth()+1)+"/"+dt.getDate()+'</text>';
-  });
-
   box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+
-    grid+line+dots+xlab+'</svg>';
+    grid+line+dots+ax.labels+'</svg>';
 }
 
 /* ----- 음주·식사 카드 ----- */
@@ -1294,10 +1299,11 @@ document.getElementById("bpList").addEventListener("click",e=>{
 });
 function bpChart(all,vis,days){
   // 체중 그래프와 같은 크기·여백·눈금·글자·점 모양
-  const W=340, H=140, padL=36, padR=10, iw=W-padL-padR, top=22, bottom=H-38, ih=bottom-top, n=days.length;
+  const W=340, H=140, padL=36, padR=10, iw=W-padL-padR, top=22, bottom=H-38, ih=bottom-top;
   const idx={}; days.forEach((d,i)=>{ idx[d.k]=i; });
-  const fx=g=>n===1?.5:Math.min(1,(idx[g.day]+bpMin(g.t)/1440)/(n-1));
-  const X=g=>padL+iw*fx(g);
+  const pos=g=>idx[g.day]+bpMin(g.t)/1440;
+  const ps=vis.map(pos), ax=axisX(Math.min(...ps),Math.max(...ps),days[0].dt,padL,iw,H);
+  const X=g=>ax.x(pos(g));
   // 7일 평균: 그 날을 포함해 앞 7일(달력 기준) 묶음 평균. 기간 앞쪽 기록도 계산에 쓴다.
   const ma=vis.map(g=>{
     const a=all.filter(o=>{ const df=insDiff(o.day,g.day); return df>=0&&df<=6&&o.t<=g.t; });
@@ -1326,11 +1332,7 @@ function bpChart(all,vis,days){
   const L=vis[vis.length-1], lx=Math.min(Math.max(X(L),padL+10),W-padR-8);
   const tx=(v,y)=>'<text x="'+lx.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" font-size="11" fill="#8A8F9E" font-weight="500" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+v+'</text>';
   svg+=tx(L.s,Y(L.s)-7)+tx(L.d,Y(L.d)+15);
-  const idxs=n<=2?[0,n-1]:[0,Math.floor((n-1)/2),n-1];
-  [...new Set(idxs)].forEach(i=>{
-    const dt=days[i].dt, an=i===0?"start":(i===n-1?"end":"middle"), x=n===1?padL+iw/2:padL+iw*i/(n-1);
-    svg+='<text x="'+x.toFixed(1)+'" y="'+(H-3)+'" text-anchor="'+an+'" font-size="11" fill="#9AA0B8" font-weight="500">'+(dt.getMonth()+1)+"/"+dt.getDate()+'</text>';
-  });
+  svg+=ax.labels;
   return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="혈압 그래프: 최고·최저와 7일 평균">'+svg+'</svg>';
 }
 
