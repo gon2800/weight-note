@@ -240,7 +240,9 @@
   .bp-sec{margin-bottom:var(--sp-3)}
   .bp-sec-head{display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:var(--sp-1)}
   .bp-sec-head .field-lab{margin:0}
-  .bp-photo-slot{display:block;width:32px;height:32px;flex:0 0 auto}
+  .bp-photo.busy .ico{display:none}
+  .bp-photo.busy::before{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--accent);animation:bpspin .8s linear infinite}
+  @keyframes bpspin{to{transform:rotate(360deg)}}
   .bp-editnote{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin:0 2px var(--sp-1)}
   .bp-editnote[hidden]{display:none}
   .bp-editnote button{border:none;background:none;color:var(--accent);font-size:var(--fs-xs);font-weight:700;cursor:pointer;padding:4px 0}
@@ -377,7 +379,7 @@
     <button data-a="2">과음</button>
   </div>
   <div class="bp-sec" id="bpSec">
-    <div class="bp-sec-head"><div class="field-lab">혈압</div><span class="bp-photo-slot" id="bpPhotoSlot"></span></div>
+    <div class="bp-sec-head"><div class="field-lab">혈압</div><button class="ibtn bp-photo" id="bpPhotoBtn" type="button" aria-label="사진으로 혈압 읽기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></button><input id="bpPhotoIn" type="file" accept="image/*" hidden></div>
     <div class="bp-fields">
       <div class="bp-f"><label for="bpS">최고(수축기)</label><input id="bpS" type="tel" inputmode="numeric" maxlength="3" placeholder="120"></div>
       <div class="bp-f"><label for="bpD">최저(이완기)</label><input id="bpD" type="tel" inputmode="numeric" maxlength="3" placeholder="80"></div>
@@ -444,7 +446,7 @@
   <button class="srow" id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
   <button class="srow" id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
   <button class="srow" id="shiftUndoBtn">옮기기 되돌리기</button>
-  <div class="ver">v1.0.11</div>
+  <div class="ver">v1.0.12</div>
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
@@ -1138,6 +1140,62 @@ document.getElementById("bpEditCancel").onclick=()=>{
   bpEditId=null; bpEl.s.value=bpEl.d.value=bpEl.p.value=""; bpEl.err.textContent="";
   bpEl.t.value=bpSheetKey===todayKey()?nowLocal().slice(11,16):""; bpPaintDay();
 };
+
+/* 사진으로 혈압 읽기: 긴 변 1024px로 줄여 /api/bp-read 에 보낸다. 사진은 저장하지 않는다. 칸만 채우고 저장은 사용자가 한다. */
+function bpExifTime(buf){ // JPEG EXIF 촬영 시각 → "YYYY-MM-DDTHH:MM" 또는 null
+  try{
+    const v=new DataView(buf); if(v.getUint16(0)!==0xFFD8) return null;
+    let o=2;
+    while(o+4<v.byteLength){
+      const mk=v.getUint16(o), ln=v.getUint16(o+2);
+      if(mk===0xFFE1&&v.getUint32(o+4)===0x45786966){
+        const t=o+10, le=v.getUint16(t)===0x4949, g16=x=>v.getUint16(x,le), g32=x=>v.getUint32(x,le);
+        const find=(ifd,tag)=>{ const n=g16(t+ifd); for(let i=0;i<n;i++){ const e=t+ifd+2+i*12; if(g16(e)===tag) return g32(e+8); } return null; };
+        const sub=find(g32(t+4),0x8769); if(sub==null) return null;
+        const dt=find(sub,0x9003); if(dt==null) return null;
+        let s=""; for(let i=0;i<19;i++) s+=String.fromCharCode(v.getUint8(t+dt+i));
+        const m=s.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/); return m?m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]:null;
+      }
+      if((mk&0xFF00)!==0xFF00||mk===0xFFDA) return null;
+      o+=2+ln;
+    }
+  }catch(e){}
+  return null;
+}
+async function bpShrink(file){ // → base64(JPEG) 긴 변 1024px
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
+  const sc=Math.min(1,1024/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas"); c.width=Math.round(bmp.width*sc); c.height=Math.round(bmp.height*sc);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height); if(bmp.close) bmp.close();
+  const url=c.toDataURL("image/jpeg",0.85); return url.slice(url.indexOf(",")+1);
+}
+(function(){
+  const btn=document.getElementById("bpPhotoBtn"), inp=document.getElementById("bpPhotoIn");
+  btn.onclick=()=>{ if(!btn.classList.contains("busy")) inp.click(); };
+  inp.onchange=async()=>{
+    const f=inp.files&&inp.files[0]; inp.value=""; if(!f) return;
+    btn.classList.add("busy"); btn.disabled=true; bpEl.err.textContent="";
+    try{
+      const [img,exif]=await Promise.all([bpShrink(f),f.slice(0,131072).arrayBuffer().then(bpExifTime)]);
+      const res=await fetch("/api/bp-read",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:img,type:"image/jpeg"})});
+      const j=await res.json().catch(()=>null);
+      if(!j||!j.ok){ bpEl.err.textContent="직접 입력해 주세요"; return; }
+      if(j.s!=null) bpEl.s.value=j.s; if(j.d!=null) bpEl.d.value=j.d; if(j.p!=null) bpEl.p.value=j.p;
+      const pick=(j.time||(exif?exif.slice(11,16):"")||nowLocal().slice(11,16));
+      bpEl.t.value=pick;
+      if(j.date&&j.date!==bpSheetKey){
+        const [,m,d]=j.date.split("-").map(Number);
+        if(confirm("영수증 날짜는 "+m+"/"+d+"예요. 그 날짜로 바꿀까요?")){
+          const keep=[bpEl.s.value,bpEl.d.value,bpEl.p.value,bpEl.t.value], w=wDigits.map(x=>x.value);
+          openSheet(j.date);
+          [bpEl.s.value,bpEl.d.value,bpEl.p.value,bpEl.t.value]=keep; wDigits.forEach((x,i)=>x.value=w[i]);
+        }
+      }
+      if(j.s==null||j.d==null||j.p==null) bpEl.err.textContent="못 읽은 칸은 직접 입력해 주세요";
+    }catch(e){ bpEl.err.textContent="직접 입력해 주세요"; }
+    finally{ btn.classList.remove("busy"); btn.disabled=false; }
+  };
+})();
 
 /* 통계 카드: 체중 카드의 기간 선택(period)을 그대로 따른다 */
 let bpListAll=false, bpOpen=false, bpPeriod=31; // 혈압 기간 탭은 체중 탭과 따로 // 혈압 타일은 앱을 열 때마다 접힌 채로 시작
