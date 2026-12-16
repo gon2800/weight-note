@@ -224,20 +224,34 @@
     font-size:var(--fs-xl);font-weight:700;text-align:center;color:var(--ink);outline:none}
   .bp-f input:focus{border-color:var(--accent)}
   .bp-f input::placeholder{color:#C4C8D8}
+  .bp-lab{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin:0 2px 4px}
   .bp-line{display:block;width:100%;border:2px solid transparent;background:var(--bg);border-radius:14px;padding:12px 16px;
     margin-bottom:var(--sp-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink);outline:none;min-height:46px}
   .bp-line:focus{border-color:var(--accent)}
   .bp-line::placeholder{color:#A4A9BD;font-weight:500}
-  .bp-lab{font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin:0 2px 4px}
   .bp-err{color:var(--drink);font-size:var(--fs-sm);font-weight:600;margin:0 2px var(--sp-1)}
   .bp-err:empty{display:none}
-  .bp-actions{display:flex;gap:var(--sp-1)}
-  .bp-actions .btn{padding:14px 0;font-weight:700}
-  .bp-actions .btn.cancel{background:var(--bg);color:var(--ink);flex:0 0 80px}
-  .bp-actions[data-edit="0"] .btn.del,.bp-actions[data-edit="0"] .btn.cancel{display:none}
   .stage{display:inline-flex;align-items:center;gap:6px}
   .stage i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 auto}
-  .bp-stage-line{font-size:var(--fs-sm);font-weight:600;margin:0 0 var(--sp-1);text-align:center;color:var(--ink)}
+  .bp-sumline{display:flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-md);font-weight:700;margin:0 2px var(--sp-1);min-height:24px}
+  .bp-sumline .lab{font-size:var(--fs-sm);font-weight:500;color:var(--sub)}
+  .bp-sumline .none{font-size:var(--fs-sm);font-weight:500;color:var(--sub)}
+  .bp-tap{cursor:pointer}
+  .bp-sec{margin-bottom:var(--sp-3)}
+  .bp-sec-head{display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:var(--sp-1)}
+  .bp-sec-head .field-lab{margin:0}
+  .bp-photo-slot{display:block;width:32px;height:32px;flex:0 0 auto}
+  .bp-editnote{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin:0 2px var(--sp-1)}
+  .bp-editnote[hidden]{display:none}
+  .bp-editnote button{border:none;background:none;color:var(--accent);font-size:var(--fs-xs);font-weight:700;cursor:pointer;padding:4px 0}
+  .bp-mini{display:flex;align-items:center;gap:var(--sp-1);padding:4px 2px;font-size:var(--fs-sm);font-weight:600}
+  .bp-mini+.bp-mini{border-top:1px solid var(--line)}
+  .bp-mini.on{background:var(--accent-soft);border-radius:9px;padding-left:var(--sp-1)}
+  .bp-mini .mid{flex:1;min-width:0}
+  .bp-mini small{font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin-left:6px}
+  .bp-day{margin-bottom:var(--sp-1)}
+  .bp-day:empty{display:none}
+  .sheet.tall{max-height:92vh;overflow-y:auto}
   .bp-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px var(--sp-2);margin-top:var(--sp-1);font-size:var(--fs-xs);color:var(--sub);font-weight:500}
   .bp-legend span{display:inline-flex;align-items:center;gap:6px}
   .bp-legend .ln{width:16px;height:0;border-top:2.4px solid;display:inline-block}
@@ -299,38 +313,6 @@
     <div class="ins-body" id="insBody" hidden></div>
   </div>
 
-  <div class="card" id="bpInCard">
-    <div class="card-title mix-title"><span id="bpInTitle">혈압 입력</span><span class="mix-sub" id="bpInSub"></span></div>
-    <div class="bp-fields">
-      <div class="bp-f"><label for="bpS">최고(수축기)</label><input id="bpS" type="tel" inputmode="numeric" maxlength="3" placeholder="120"></div>
-      <div class="bp-f"><label for="bpD">최저(이완기)</label><input id="bpD" type="tel" inputmode="numeric" maxlength="3" placeholder="80"></div>
-      <div class="bp-f"><label for="bpP">맥박</label><input id="bpP" type="tel" inputmode="numeric" maxlength="3" placeholder="70"></div>
-    </div>
-    <div class="bp-lab">측정 시각</div>
-    <input class="bp-line" id="bpT" type="datetime-local">
-    <input class="bp-line" id="bpM" type="text" maxlength="60" placeholder="메모 (선택)">
-    <div class="bp-err" id="bpErr" role="alert"></div>
-    <div class="bp-actions" id="bpActs" data-edit="0">
-      <button class="btn del" id="bpDel">삭제</button>
-      <button class="btn cancel" id="bpCancel">취소</button>
-      <button class="btn save" id="bpSave">저장</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title mix-title"><span>혈압</span><span class="mix-sub" id="bpSub"></span></div>
-    <div class="sum3">
-      <div class="sum-tile"><span class="lab">최근</span><span class="val tabnum" id="bpLast">–</span></div>
-      <div class="sum-tile"><span class="lab" id="bpLabAvg">1개월 평균</span><span class="val tabnum" id="bpAvg">–</span></div>
-      <div class="sum-tile"><span class="lab">평균 맥박</span><span class="val tabnum" id="bpPulse">–</span></div>
-    </div>
-    <div class="bp-stage-line" id="bpStageLine"></div>
-    <div class="chart-box" id="bpBox"></div>
-    <div class="bp-legend" id="bpLegend"></div>
-    <div class="bp-sub">기록</div>
-    <div id="bpList"></div>
-  </div>
-
   <div class="card">
     <div class="card-title mix-title"><span>음주·식사</span><span class="mix-sub" id="mixSub"></span></div>
     <div class="chart-box" id="mixBox"></div>
@@ -349,10 +331,24 @@
       <span><i class="sq none"></i>미입력</span>
     </div>
   </div>
+
+  <div class="card" id="bpCard">
+    <div class="card-title mix-title"><span>혈압</span><span class="mix-sub" id="bpSub"></span></div>
+    <div class="bp-sumline" id="bpSumLine"></div>
+    <div class="chart-box bp-tap" id="bpBox" role="button" tabindex="0" aria-expanded="false" aria-label="혈압 그래프. 누르면 기록이 펼쳐져요"></div>
+    <div class="bp-legend" id="bpLegend"></div>
+    <div id="bpBody" hidden>
+      <div class="bp-sub">혈압 인사이트</div>
+      <div id="bpIns"></div>
+      <div class="bp-sub">일별 기록</div>
+      <div id="bpList"></div>
+    </div>
+    <button class="ins-toggle" id="bpToggle" aria-expanded="false"><span id="bpToggleTxt">기록 보기</span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
 </div>
 
 <div class="backdrop" id="backdrop"></div>
-<div class="sheet" id="sheet">
+<div class="sheet tall" id="sheet">
   <div class="sheet-head"><div class="date-lab" id="sheetDate">2026년 7월 28일</div><button class="xbtn" id="sheetX" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <div class="field-lab">오늘의 체중</div>
   <div class="w-input" id="wInput">
@@ -373,6 +369,19 @@
     <button data-a="0">안 마심</button>
     <button data-a="1">마심</button>
     <button data-a="2">과음</button>
+  </div>
+  <div class="bp-sec" id="bpSec">
+    <div class="bp-sec-head"><div class="field-lab">혈압</div><span class="bp-photo-slot" id="bpPhotoSlot"></span></div>
+    <div class="bp-fields">
+      <div class="bp-f"><label for="bpS">최고(수축기)</label><input id="bpS" type="tel" inputmode="numeric" maxlength="3" placeholder="120"></div>
+      <div class="bp-f"><label for="bpD">최저(이완기)</label><input id="bpD" type="tel" inputmode="numeric" maxlength="3" placeholder="80"></div>
+      <div class="bp-f"><label for="bpP">맥박</label><input id="bpP" type="tel" inputmode="numeric" maxlength="3" placeholder="70"></div>
+    </div>
+    <label class="bp-lab" for="bpT">측정 시각</label>
+    <input class="bp-line" id="bpT" type="time">
+    <div class="bp-editnote" id="bpEditNote" hidden><span id="bpEditTxt"></span><button id="bpEditCancel" type="button">수정 취소</button></div>
+    <div class="bp-day" id="bpDay"></div>
+    <div class="bp-err" id="bpErr" role="alert"></div>
   </div>
   <div class="actions">
     <button class="btn del" id="delBtn">삭제</button>
@@ -429,7 +438,7 @@
   <button class="srow" id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
   <button class="srow" id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
   <button class="srow" id="shiftUndoBtn">옮기기 되돌리기</button>
-  <div class="ver">v1.0.9</div>
+  <div class="ver">v1.0.10</div>
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
@@ -562,6 +571,7 @@ function openSheet(k){
   selRate=(arec.f in FOOD_LV)?arec.f:null;
   selDrink=normalizeDrink(arec.a);
   paintRate(); paintDrink();
+  bpSheetOpen(k);
   if(morning){
     const [,am,ad]=selAKey.split("-").map(Number), dt='<span class="dgray">'+am+"/"+ad+"</span>";
     document.getElementById("labFood").innerHTML="어제 식사 "+dt;
@@ -595,10 +605,18 @@ document.querySelectorAll("#drink button").forEach(b=>{
   b.onclick=()=>{ selDrink=(selDrink===+b.dataset.a?null:+b.dataset.a); paintDrink(); };
 });
 document.getElementById("saveBtn").onclick=()=>{
+  const bpr=bpReadForm(); // 혈압: 비었으면 건너뜀, 일부만 차면 안내하고 아무것도 저장하지 않음
+  if(bpr.err){ bpEl.err.textContent=bpr.err; bpEl.err.scrollIntoView({block:"nearest",behavior:"smooth"}); return; }
   const w=digitsToWeight();
-  if(w===null && !selRate && selDrink===null){ closeSheet(); return; }
-  patchEntry(selKey,{w:w!==null?Math.round(w*10)/10:null}); // 체중은 항상 입력한 날짜
-  patchEntry(selAKey,{f:selRate||null,a:selDrink}); // 음주·식사는 설정에 따라 그날 또는 전날
+  const other=w!==null||selRate||selDrink!==null;
+  if(!other&&!bpr.rec){ closeSheet(); return; }
+  if(other){
+    patchEntry(selKey,{w:w!==null?Math.round(w*10)/10:null}); // 체중은 항상 입력한 날짜
+    patchEntry(selAKey,{f:selRate||null,a:selDrink}); // 음주·식사는 설정에 따라 그날 또는 전날
+  }
+  if(bpr.rec){
+    if(bpEditId&&data.bp.some(x=>x.id===bpEditId)) data.bp=data.bp.map(x=>x.id===bpEditId?bpr.rec:x); else data.bp.push(bpr.rec);
+  }
   save(); closeSheet(); renderCalendar(); renderChart();
 };
 document.getElementById("delBtn").onclick=()=>{
@@ -767,30 +785,6 @@ const INSIGHT_RULES=[
       :cur===prev?`이번 달 음주 ${insB(cur+"일")}, 지난달과 같아요`
       :`이번 달 음주 ${insB(cur+"일")}, 지난달 같은 기간보다 ${insB(Math.abs(cur-prev)+"일")} ${cur<prev?"적어요":"많아요"}`;
     return {text:cmp, ev:`이번 달 ${n>1?"1~"+n:"1"}일 · 지난달 같은 기간 ${prevIn?prev+"일":"기록 없음"}`};
-  }},
-  { id:"F", tag:"혈압", scopeFree:true, run(P,c){
-    const gs=bpGroups(c.bp||[]), tk=keyOfDate(c.today);
-    const avgIn=n=>{ const from=keyOfDate(dayAt(c.today,-(n-1))); const a=gs.filter(g=>g.day>=from&&g.day<=tk); return a.length>=2?bpAvgOf(a):null; };
-    const v7=avgIn(7), v30=avgIn(30), ph="기록이 더 쌓이면 보여드려요";
-    const line=(n,v)=>v?`최근 ${n}일 평균 ${insB(v.s+"/"+v.d)} <span style="color:var(--sub)">맥박 ${v.p}</span>`:`최근 ${n}일 평균 · ${ph}`;
-    return {text:(v7||v30)?line(7,v7)+"<br>"+line(30,v30):ph,
-            ev:`혈압 ${gs.length}회 기록 · 10분 안에 다시 잰 값은 평균 1회로 계산`};
-  }},
-  { id:"G", tag:"혈압", scopeFree:true, run(P,c){
-    const gs=bpGroups(c.bp||[]), am={}; // 아침(정오 전) 측정만
-    gs.forEach(g=>{ if(bpMin(g.t)<720) (am[g.day]=am[g.day]||[]).push(g); });
-    const dr=[], no=[];
-    for(const k in c.entries){
-      const a=drinkLv(c.entries[k]); if(a===null) continue;
-      const m=am[keyOfDate(dayAt(insParse(k),1))]; if(!m) continue;
-      (a>=1?dr:no).push(bpAvgOf(m));
-    }
-    if(dr.length<2||no.length<2) return {text:"음주 다음 날 아침 혈압 비교 · 기록이 더 쌓이면 보여드려요",
-      ev:`음주한 다음 날 ${dr.length}일 / 안 마신 다음 날 ${no.length}일 (각 2일 이상 필요)`};
-    const f=a=>({s:Math.round(insAvg(a.map(v=>v.s))),d:Math.round(insAvg(a.map(v=>v.d)))});
-    const x=f(dr), y=f(no);
-    return {text:`술 마신 다음 날 아침 ${insB(x.s+"/"+x.d)}, 안 마신 다음 날 아침 ${insB(y.s+"/"+y.d)}`,
-            ev:`전체 기록 · 음주 다음 날 ${dr.length}일 / 무음주 다음 날 ${no.length}일 · 정오 전 측정만`};
   }},
 ];
 
@@ -1075,56 +1069,68 @@ function nowLocal(){
   return t.getFullYear()+"-"+z(t.getMonth()+1)+"-"+z(t.getDate())+"T"+z(t.getHours())+":"+z(t.getMinutes());
 }
 
-/* 입력 카드 */
+/* 입력 팝업의 혈압 섹션 */
 const bpEl={s:document.getElementById("bpS"),d:document.getElementById("bpD"),p:document.getElementById("bpP"),
-  t:document.getElementById("bpT"),m:document.getElementById("bpM"),err:document.getElementById("bpErr")};
-let bpEditId=null, bpTimeTouched=false;
+  t:document.getElementById("bpT"),err:document.getElementById("bpErr"),day:document.getElementById("bpDay"),
+  note:document.getElementById("bpEditNote"),noteTxt:document.getElementById("bpEditTxt")};
+let bpEditId=null, bpSheetKey=null;
 ["s","d","p"].forEach(k=>bpEl[k].addEventListener("input",()=>{ bpEl[k].value=bpEl[k].value.replace(/[^0-9]/g,"").slice(0,3); bpEl.err.textContent=""; }));
-bpEl.t.addEventListener("input",()=>{ bpTimeTouched=true; });
-function bpReset(){
-  bpEditId=null; bpTimeTouched=false;
-  bpEl.s.value=bpEl.d.value=bpEl.p.value=bpEl.m.value=""; bpEl.t.value=nowLocal(); bpEl.err.textContent="";
-  document.getElementById("bpInTitle").textContent="혈압 입력";
-  document.getElementById("bpInSub").textContent="";
-  document.getElementById("bpSave").textContent="저장";
-  document.getElementById("bpActs").dataset.edit="0";
+bpEl.t.addEventListener("input",()=>{ bpEl.err.textContent=""; });
+// 팝업을 열 때: 칸 비우고, 시각은 오늘이면 지금, 지난 날짜면 비움
+function bpSheetOpen(k){
+  bpSheetKey=k; bpEditId=null;
+  bpEl.s.value=bpEl.d.value=bpEl.p.value=""; bpEl.err.textContent="";
+  bpEl.t.value=k===todayKey()?nowLocal().slice(11,16):"";
+  bpPaintDay();
 }
-function bpEdit(id){
+function bpPaintDay(){
+  const list=(data.bp||[]).filter(r=>r&&typeof r.t==="string"&&bpDay(r.t)===bpSheetKey).sort((x,y)=>x.t<y.t?-1:1);
+  bpEl.day.innerHTML=list.map(r=>'<div class="bp-mini'+(r.id===bpEditId?" on":"")+'">'+stageDot(bpStage(r.s,r.d))+
+    '<div class="mid">'+r.s+'/'+r.d+'<small>맥박 '+r.p+' · '+r.t.slice(11,16)+(r.m?' · '+esc(r.m):'')+'</small></div>'+
+    '<button class="ibtn" data-act="edit" data-id="'+r.id+'" aria-label="수정">'+PENCIL+'</button>'+
+    '<button class="ibtn" data-act="del" data-id="'+r.id+'" aria-label="삭제">'+TRASH+'</button></div>').join("");
+  bpEl.note.hidden=!bpEditId;
+  if(bpEditId){ const r=data.bp.find(x=>x.id===bpEditId); bpEl.noteTxt.textContent=r?r.t.slice(11,16)+" 기록 수정 중":""; }
+}
+// 저장 직전 읽기: {rec} 저장할 기록 / {} 건너뜀 / {err} 안내
+function bpReadForm(){
+  const sv=bpEl.s.value, dv=bpEl.d.value, pv=bpEl.p.value;
+  if(!sv&&!dv&&!pv) return {};
+  if(!sv||!dv||!pv) return {err:"혈압 칸을 다 채워 주세요"};
+  const s=+sv, d=+dv, p=+pv, tm=bpEl.t.value;
+  if(s<70||s>250||d<40||d>150||s<=d) return {err:"최고·최저 값을 다시 확인해 주세요. (최고가 최저보다 커야 해요)"};
+  if(p<30||p>220) return {err:"맥박 값을 다시 확인해 주세요."};
+  if(!/^\d\d:\d\d$/.test(tm)) return {err:"측정 시각을 입력해 주세요."};
+  const old=bpEditId&&data.bp.find(x=>x.id===bpEditId);
+  const rec={id:old?old.id:bpNewId(),t:bpSheetKey+"T"+tm,s,d,p};
+  if(old&&old.m) rec.m=old.m; // 예전에 적은 메모는 그대로 둔다
+  return {rec};
+}
+function bpEdit(id){ // 팝업 안에서 기록을 칸으로 불러옴. 목록에서 누르면 그날 팝업을 먼저 연다.
   const r=data.bp.find(x=>x.id===id); if(!r) return;
-  bpEditId=id; bpTimeTouched=true;
-  bpEl.s.value=r.s; bpEl.d.value=r.d; bpEl.p.value=r.p; bpEl.t.value=r.t; bpEl.m.value=r.m||""; bpEl.err.textContent="";
-  document.getElementById("bpInTitle").textContent="혈압 수정";
-  document.getElementById("bpInSub").textContent=bpWhen(r.t);
-  document.getElementById("bpSave").textContent="수정 저장";
-  document.getElementById("bpActs").dataset.edit="1";
-  document.getElementById("bpInCard").scrollIntoView({behavior:"smooth",block:"center"});
+  if(!ovStack.some(o=>o.id==="sheet")) openSheet(bpDay(r.t));
+  bpEditId=id;
+  bpEl.s.value=r.s; bpEl.d.value=r.d; bpEl.p.value=r.p; bpEl.t.value=r.t.slice(11,16); bpEl.err.textContent="";
+  bpPaintDay();
 }
 function bpDelete(id){
   if(!confirm("이 혈압 기록을 삭제할까요?")) return;
   data.bp=data.bp.filter(x=>x.id!==id); save();
-  if(bpEditId===id) bpReset();
-  renderBp(); renderInsights();
+  if(bpEditId===id){ bpEditId=null; bpEl.s.value=bpEl.d.value=bpEl.p.value=""; }
+  if(ovStack.some(o=>o.id==="sheet")) bpPaintDay();
+  renderBp();
 }
-document.getElementById("bpSave").onclick=()=>{
-  const num=el=>/^\d{2,3}$/.test(el.value)?+el.value:null;
-  const s=num(bpEl.s), d=num(bpEl.d), p=num(bpEl.p), t=bpEl.t.value;
-  let msg="";
-  if(s===null||d===null||p===null) msg="최고·최저·맥박을 모두 숫자로 입력해 주세요.";
-  else if(s<70||s>250||d<40||d>150||s<=d) msg="최고·최저 값을 다시 확인해 주세요. (최고가 최저보다 커야 해요)";
-  else if(p<30||p>220) msg="맥박 값을 다시 확인해 주세요.";
-  else if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t)) msg="측정 시각을 입력해 주세요.";
-  if(msg){ bpEl.err.textContent=msg; return; }
-  const rec={id:bpEditId||bpNewId(),t,s,d,p}; const m=bpEl.m.value.trim(); if(m) rec.m=m;
-  if(bpEditId) data.bp=data.bp.map(x=>x.id===bpEditId?rec:x); else data.bp.push(rec);
-  save(); bpReset(); renderBp(); renderInsights();
+bpEl.day.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-act]"); if(!b) return;
+  if(b.dataset.act==="edit") bpEdit(b.dataset.id); else bpDelete(b.dataset.id);
+});
+document.getElementById("bpEditCancel").onclick=()=>{
+  bpEditId=null; bpEl.s.value=bpEl.d.value=bpEl.p.value=""; bpEl.err.textContent="";
+  bpEl.t.value=bpSheetKey===todayKey()?nowLocal().slice(11,16):""; bpPaintDay();
 };
-document.getElementById("bpDel").onclick=()=>{ if(bpEditId) bpDelete(bpEditId); };
-document.getElementById("bpCancel").onclick=bpReset;
-// 시각을 건드리지 않았다면, 앱을 다시 볼 때 '지금'으로 새로 맞춘다
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&!bpTimeTouched&&!bpEditId) bpEl.t.value=nowLocal(); });
 
 /* 통계 카드: 체중 카드의 기간 선택(period)을 그대로 따른다 */
-let bpListAll=false;
+let bpListAll=false, bpOpen=false; // 혈압 타일은 앱을 열 때마다 접힌 채로 시작
 function bpWindow(first){ // first: 첫 혈압 기록 날짜(Date) 또는 null
   const now=todayDate(); let len=period;
   if(period===0) len=first?Math.round((now-first)/864e5)+1:31;
@@ -1140,25 +1146,57 @@ function bpRowHTML(o,id,tag){ // o: {t,s,d,p,stage,m}
   const meta=[bpWhen(o.t),BP_STAGES[o.stage].n,tag,o.m?esc(o.m):""].filter(Boolean).join(" · ");
   return '<div class="bp-row">'+stageDot(o.stage)+'<div class="mid"><div class="big">'+o.s+'/'+o.d+'<small>맥박 '+o.p+'</small></div><div class="meta">'+meta+'</div></div>'+btns+'</div>';
 }
+// 혈압 인사이트 (7·30일 평균, 음주 다음 날 아침 비교). 혈압 타일을 펼쳤을 때만 쓴다.
+function bpInsights(entries,today,bp){
+  const gs=bpGroups(bp||[]), tk=keyOfDate(today), out=[];
+  const avgIn=n=>{ const from=keyOfDate(dayAt(today,-(n-1))); const a=gs.filter(g=>g.day>=from&&g.day<=tk); return a.length>=2?bpAvgOf(a):null; };
+  const v7=avgIn(7), v30=avgIn(30), ph="기록이 더 쌓이면 보여드려요";
+  const line=(n,v)=>v?`최근 ${n}일 평균 ${insB(v.s+"/"+v.d)} <span style="color:var(--sub)">맥박 ${v.p}</span>`:`최근 ${n}일 평균 · ${ph}`;
+  out.push({text:(v7||v30)?line(7,v7)+"<br>"+line(30,v30):ph,
+            ev:`혈압 ${gs.length}회 기록 · 10분 안에 다시 잰 값은 평균 1회로 계산`});
+  const am={}; // 아침(정오 전) 측정만
+  gs.forEach(g=>{ if(bpMin(g.t)<720) (am[g.day]=am[g.day]||[]).push(g); });
+  const dr=[], no=[];
+  for(const k in entries){
+    const a=drinkLv(entries[k]); if(a===null) continue;
+    const m=am[keyOfDate(dayAt(insParse(k),1))]; if(!m) continue;
+    (a>=1?dr:no).push(bpAvgOf(m));
+  }
+  if(dr.length<2||no.length<2) out.push({text:"음주 다음 날 아침 혈압 비교 · "+ph,
+    ev:`음주한 다음 날 ${dr.length}일 / 안 마신 다음 날 ${no.length}일 (각 2일 이상 필요)`});
+  else{
+    const f=a=>({s:Math.round(insAvg(a.map(v=>v.s))),d:Math.round(insAvg(a.map(v=>v.d)))});
+    const x=f(dr), y=f(no);
+    out.push({text:`술 마신 다음 날 아침 ${insB(x.s+"/"+x.d)}, 안 마신 다음 날 아침 ${insB(y.s+"/"+y.d)}`,
+              ev:`전체 기록 · 음주 다음 날 ${dr.length}일 / 무음주 다음 날 ${no.length}일 · 정오 전 측정만`});
+  }
+  return out;
+}
+function bpToggle(){ bpOpen=!bpOpen; renderBp(); }
 function renderBp(){
   const all=bpGroups(data.bp);
   const first=all.length?insParse(all[0].day):null;
   const days=bpWindow(first), from=days[0].k;
   const vis=all.filter(g=>g.day>=from);
-  const lab=PERIOD_LABEL[period];
-  setText("bpLabAvg",lab+" 평균");
-  setText("bpSub",lab+" · "+vis.length+"회 기록");
-  const last=all[all.length-1];
-  setText("bpLast",last?last.s+"/"+last.d:"–");
-  const av=vis.length?bpAvgOf(vis):null;
-  setText("bpAvg",av?av.s+"/"+av.d:"–");
-  setText("bpPulse",av?av.p+'<small> bpm</small>':"–");
-  document.getElementById("bpStageLine").innerHTML=last?'<span class="stage"><i style="background:'+BP_STAGES[last.stage].c+'"></i>'+BP_STAGES[last.stage].n+'</span> <span style="color:var(--sub);font-weight:500">· '+bpWhen(last.t)+' 측정</span>':'<span style="color:var(--sub);font-weight:500">아직 혈압 기록이 없어요</span>';
+  setText("bpSub",PERIOD_LABEL[period]+" · "+vis.length+"회 기록");
+  // 요약 한 줄: 최근 7일 평균 최고/최저 + 단계 색 점
+  const f7=keyOfDate(dayAt(todayDate(),-6)), r7=all.filter(g=>g.day>=f7);
+  if(r7.length){ const av=bpAvgOf(r7), st=bpStage(av.s,av.d);
+    setText("bpSumLine",'<span class="stage" title="'+BP_STAGES[st].n+'"><i style="background:'+BP_STAGES[st].c+'"></i></span><span class="lab">최근 7일 평균</span><span class="tabnum">'+av.s+'/'+av.d+'</span><span class="lab">'+BP_STAGES[st].n+'</span>'); }
+  else setText("bpSumLine",'<span class="none">최근 7일 기록이 없어요</span>');
   const box=document.getElementById("bpBox"), lg=document.getElementById("bpLegend");
   if(!vis.length){ box.innerHTML='<div class="empty-msg">이 기간에 혈압 기록이 없어요.</div>'; lg.innerHTML=""; }
   else { box.innerHTML=bpChart(all,vis,days); lg.innerHTML=
     '<span><i class="ln" style="border-color:'+BP_C1+'"></i>최고</span><span><i class="ln" style="border-color:'+BP_C2+'"></i>최저</span>'+
     '<span><i class="ln dash" style="border-color:#8A8F9E"></i>7일 평균</span>'; }
+  box.setAttribute("aria-expanded",bpOpen);
+  document.getElementById("bpToggle").classList.toggle("open",bpOpen);
+  document.getElementById("bpToggle").setAttribute("aria-expanded",bpOpen);
+  setText("bpToggleTxt",bpOpen?"접기":"기록 보기");
+  document.getElementById("bpBody").hidden=!bpOpen;
+  if(!bpOpen) return;
+  document.getElementById("bpIns").innerHTML=bpInsights(data.entries,todayDate(),data.bp).map(v=>
+    '<div class="ins-item"><div class="ins-text">'+v.text+'</div><div class="ins-ev">'+v.ev+'</div></div>').join("");
   // 기록 목록(최신순). 10분 안에 다시 잰 묶음은 평균 한 줄 + 원래 값 줄들
   const rows=vis.slice().reverse(), shown=bpListAll?rows:rows.slice(0,5);
   let h="";
@@ -1172,6 +1210,9 @@ function renderBp(){
   if(rows.length>5) h+='<button class="bp-more" id="bpMore">'+(bpListAll?"접기":"전체 "+rows.length+"건 보기")+'</button>';
   document.getElementById("bpList").innerHTML=h||'<div class="empty-msg" style="padding:var(--sp-2) 0">기록이 없어요.</div>';
 }
+document.getElementById("bpToggle").onclick=bpToggle;
+document.getElementById("bpBox").addEventListener("click",bpToggle);
+document.getElementById("bpBox").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); bpToggle(); } });
 document.getElementById("bpList").addEventListener("click",e=>{
   if(e.target.closest("#bpMore")){ bpListAll=!bpListAll; renderBp(); return; }
   const b=e.target.closest("button[data-act]"); if(!b) return;
@@ -1216,7 +1257,6 @@ function bpChart(all,vis,days){
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="혈압 그래프: 최고·최저와 7일 평균">'+svg+'</svg>';
 }
-bpReset();
 
 /* ---------- 네비게이션 ---------- */
 document.getElementById("prevBtn").onclick=()=>{ view.setMonth(view.getMonth()-1); renderCalendar(); };
