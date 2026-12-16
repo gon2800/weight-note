@@ -212,6 +212,47 @@
   .dlg .opt small{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin-top:3px}
   .dlg .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
   .dlg .close{display:block;width:100%;border:none;background:transparent;color:var(--sub);font-size:var(--fs-sm);font-weight:600;padding:10px 0 2px;cursor:pointer}
+
+  /* ---------- 혈압 ---------- */
+  .ibtn{position:relative;border:none;background:var(--bg);width:32px;height:32px;border-radius:9px;color:var(--ink);
+    font-size:16px;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0}
+  .ibtn::after{content:"";position:absolute;inset:-6px}
+  .bp-fields{display:flex;gap:var(--sp-1);margin-bottom:var(--sp-1)}
+  .bp-f{flex:1;min-width:0}
+  .bp-f label{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin:0 2px 4px}
+  .bp-f input{width:100%;border:2px solid transparent;background:var(--bg);border-radius:14px;padding:12px 0;
+    font-size:var(--fs-xl);font-weight:700;text-align:center;color:var(--ink);outline:none}
+  .bp-f input:focus{border-color:var(--accent)}
+  .bp-f input::placeholder{color:#C4C8D8}
+  .bp-line{display:block;width:100%;border:2px solid transparent;background:var(--bg);border-radius:14px;padding:12px 16px;
+    margin-bottom:var(--sp-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink);outline:none;min-height:46px}
+  .bp-line:focus{border-color:var(--accent)}
+  .bp-line::placeholder{color:#A4A9BD;font-weight:500}
+  .bp-lab{font-size:var(--fs-xs);font-weight:500;color:var(--sub);margin:0 2px 4px}
+  .bp-err{color:var(--drink);font-size:var(--fs-sm);font-weight:600;margin:0 2px var(--sp-1)}
+  .bp-err:empty{display:none}
+  .bp-actions{display:flex;gap:var(--sp-1)}
+  .bp-actions .btn{padding:14px 0;font-weight:700}
+  .bp-actions .btn.cancel{background:var(--bg);color:var(--ink);flex:0 0 80px}
+  .bp-actions[data-edit="0"] .btn.del,.bp-actions[data-edit="0"] .btn.cancel{display:none}
+  .stage{display:inline-flex;align-items:center;gap:6px}
+  .stage i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .bp-stage-line{font-size:var(--fs-sm);font-weight:600;margin:0 0 var(--sp-1);text-align:center;color:var(--ink)}
+  .bp-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px var(--sp-2);margin-top:var(--sp-1);font-size:var(--fs-xs);color:var(--sub);font-weight:500}
+  .bp-legend span{display:inline-flex;align-items:center;gap:6px}
+  .bp-legend .ln{width:16px;height:0;border-top:2.4px solid;display:inline-block}
+  .bp-legend .ln.dash{border-top-style:dashed;border-top-width:2px}
+  .bp-sub{font-size:var(--fs-sm);font-weight:700;margin:var(--sp-2) 2px var(--sp-1);padding-top:var(--sp-1);border-top:1px solid var(--line)}
+  .bp-row{display:flex;align-items:center;gap:var(--sp-1);padding:var(--sp-1) 2px}
+  .bp-row+.bp-row{border-top:1px solid var(--line)}
+  .bp-row .mid{flex:1;min-width:0}
+  .bp-row .big{font-size:var(--fs-lg);font-weight:700;line-height:1.2}
+  .bp-row .big small{font-size:var(--fs-sm);font-weight:500;color:var(--sub);margin-left:6px}
+  .bp-row .meta{font-size:var(--fs-xs);color:var(--sub);font-weight:500;margin-top:2px;line-height:1.4;word-break:keep-all}
+  .bp-orig{margin:0 0 var(--sp-1) var(--sp-2);padding-left:var(--sp-1);border-left:2px solid var(--line)}
+  .bp-orig .bp-row{padding:4px 0}
+  .bp-orig .big{font-size:var(--fs-md)}
+  .bp-more{display:block;width:100%;border:none;background:none;color:var(--sub);font-size:var(--fs-sm);font-weight:700;padding:var(--sp-1) 0 0;cursor:pointer}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -256,6 +297,38 @@
     <div class="chart-box" id="weightBox"></div>
     <button class="ins-toggle" id="insToggle" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span id="insToggleTxt">분석·인사이트 보기</span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="ins-body" id="insBody" hidden></div>
+  </div>
+
+  <div class="card" id="bpInCard">
+    <div class="card-title mix-title"><span id="bpInTitle">혈압 입력</span><span class="mix-sub" id="bpInSub"></span></div>
+    <div class="bp-fields">
+      <div class="bp-f"><label for="bpS">최고(수축기)</label><input id="bpS" type="tel" inputmode="numeric" maxlength="3" placeholder="120"></div>
+      <div class="bp-f"><label for="bpD">최저(이완기)</label><input id="bpD" type="tel" inputmode="numeric" maxlength="3" placeholder="80"></div>
+      <div class="bp-f"><label for="bpP">맥박</label><input id="bpP" type="tel" inputmode="numeric" maxlength="3" placeholder="70"></div>
+    </div>
+    <div class="bp-lab">측정 시각</div>
+    <input class="bp-line" id="bpT" type="datetime-local">
+    <input class="bp-line" id="bpM" type="text" maxlength="60" placeholder="메모 (선택)">
+    <div class="bp-err" id="bpErr" role="alert"></div>
+    <div class="bp-actions" id="bpActs" data-edit="0">
+      <button class="btn del" id="bpDel">삭제</button>
+      <button class="btn cancel" id="bpCancel">취소</button>
+      <button class="btn save" id="bpSave">저장</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title mix-title"><span>혈압</span><span class="mix-sub" id="bpSub"></span></div>
+    <div class="sum3">
+      <div class="sum-tile"><span class="lab">최근</span><span class="val tabnum" id="bpLast">–</span></div>
+      <div class="sum-tile"><span class="lab" id="bpLabAvg">1개월 평균</span><span class="val tabnum" id="bpAvg">–</span></div>
+      <div class="sum-tile"><span class="lab">평균 맥박</span><span class="val tabnum" id="bpPulse">–</span></div>
+    </div>
+    <div class="bp-stage-line" id="bpStageLine"></div>
+    <div class="chart-box" id="bpBox"></div>
+    <div class="bp-legend" id="bpLegend"></div>
+    <div class="bp-sub">기록</div>
+    <div id="bpList"></div>
   </div>
 
   <div class="card">
@@ -356,7 +429,7 @@
   <button class="srow" id="basisBtn">음주·식사 기록 기준<span class="msub" id="basisSub"></span></button>
   <button class="srow" id="shiftBtn">기존 음주·식사 기록 하루 앞으로 옮기기</button>
   <button class="srow" id="shiftUndoBtn">옮기기 되돌리기</button>
-  <div class="ver">v1.0.8</div>
+  <div class="ver">v1.0.9</div>
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
@@ -403,9 +476,25 @@ function normalizeDrink(a){
   return null;
 }
 
+// 혈압 첫 기록 4개. 한 번만 넣는다(data.bpSeeded 표시 + id 고정이라 다시 열어도 중복되지 않는다).
+function bpSeedList(){
+  return [["2026-12-08T07:26",143,85,103],["2026-12-09T07:44",144,88,110],["2026-12-11T07:31",142,82,96],["2026-12-14T07:38",120,85,102]]
+    .map((a,i)=>({id:"seed-"+(i+1),t:a[0],s:a[1],d:a[2],p:a[3]}));
+}
 function load(){
-  try{const r=JSON.parse(localStorage.getItem(KEY)); return (r&&r.entries)?r:{entries:{}};}
-  catch(e){return {entries:{}};}
+  let r;
+  try{ r=JSON.parse(localStorage.getItem(KEY)); }
+  catch(e){ return {entries:{}}; } // 읽을 수 없는 저장본은 건드리지 않는다(시드도 넣지 않음)
+  if(!(r&&r.entries)) r={entries:{}};
+  if(!Array.isArray(r.bp)) r.bp=[];
+  if(!r.bpSeeded){
+    for(const sd of bpSeedList()){
+      if(!r.bp.some(x=>x&&(x.id===sd.id||x.t===sd.t))) r.bp.push(sd);
+    }
+    r.bpSeeded=1;
+    try{ localStorage.setItem(KEY,JSON.stringify(r)); }catch(e){}
+  }
+  return r;
 }
 function save(){ localStorage.setItem(KEY,JSON.stringify(data)); }
 function keyOf(y,m,d){ return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
@@ -572,6 +661,7 @@ function renderChart(){
   }
   renderWeight(days);
   renderMix(days);
+  renderBp();
   renderInsights();
 }
 
@@ -678,16 +768,40 @@ const INSIGHT_RULES=[
       :`이번 달 음주 ${insB(cur+"일")}, 지난달 같은 기간보다 ${insB(Math.abs(cur-prev)+"일")} ${cur<prev?"적어요":"많아요"}`;
     return {text:cmp, ev:`이번 달 ${n>1?"1~"+n:"1"}일 · 지난달 같은 기간 ${prevIn?prev+"일":"기록 없음"}`};
   }},
+  { id:"F", tag:"혈압", scopeFree:true, run(P,c){
+    const gs=bpGroups(c.bp||[]), tk=keyOfDate(c.today);
+    const avgIn=n=>{ const from=keyOfDate(dayAt(c.today,-(n-1))); const a=gs.filter(g=>g.day>=from&&g.day<=tk); return a.length>=2?bpAvgOf(a):null; };
+    const v7=avgIn(7), v30=avgIn(30), ph="기록이 더 쌓이면 보여드려요";
+    const line=(n,v)=>v?`최근 ${n}일 평균 ${insB(v.s+"/"+v.d)} <span style="color:var(--sub)">맥박 ${v.p}</span>`:`최근 ${n}일 평균 · ${ph}`;
+    return {text:(v7||v30)?line(7,v7)+"<br>"+line(30,v30):ph,
+            ev:`혈압 ${gs.length}회 기록 · 10분 안에 다시 잰 값은 평균 1회로 계산`};
+  }},
+  { id:"G", tag:"혈압", scopeFree:true, run(P,c){
+    const gs=bpGroups(c.bp||[]), am={}; // 아침(정오 전) 측정만
+    gs.forEach(g=>{ if(bpMin(g.t)<720) (am[g.day]=am[g.day]||[]).push(g); });
+    const dr=[], no=[];
+    for(const k in c.entries){
+      const a=drinkLv(c.entries[k]); if(a===null) continue;
+      const m=am[keyOfDate(dayAt(insParse(k),1))]; if(!m) continue;
+      (a>=1?dr:no).push(bpAvgOf(m));
+    }
+    if(dr.length<2||no.length<2) return {text:"음주 다음 날 아침 혈압 비교 · 기록이 더 쌓이면 보여드려요",
+      ev:`음주한 다음 날 ${dr.length}일 / 안 마신 다음 날 ${no.length}일 (각 2일 이상 필요)`};
+    const f=a=>({s:Math.round(insAvg(a.map(v=>v.s))),d:Math.round(insAvg(a.map(v=>v.d)))});
+    const x=f(dr), y=f(no);
+    return {text:`술 마신 다음 날 아침 ${insB(x.s+"/"+x.d)}, 안 마신 다음 날 아침 ${insB(y.s+"/"+y.d)}`,
+            ev:`전체 기록 · 음주 다음 날 ${dr.length}일 / 무음주 다음 날 ${no.length}일 · 정오 전 측정만`};
+  }},
 ];
 
 // 규칙마다 최근 90일로 계산 → 조건 미달이면 전체 기록으로 다시 계산("전체 기록" 표시)
-function computeInsights(entries,today){
+function computeInsights(entries,today,bp){
   const from=keyOfDate(dayAt(today,-(INS_DAYS-1)));
   const P90=insPrep(entries,from), Pall=insPrep(entries,null);
   const out=[];
   for(const r of INSIGHT_RULES){
-    let res=r.run(r.scopeFree?Pall:P90,{scope:"최근 90일",today,entries});
-    if(!res&&!r.scopeFree) res=r.run(Pall,{scope:"전체 기록",today,entries});
+    let res=r.run(r.scopeFree?Pall:P90,{scope:"최근 90일",today,entries,bp});
+    if(!res&&!r.scopeFree) res=r.run(Pall,{scope:"전체 기록",today,entries,bp});
     if(res) out.push({id:r.id,tag:r.tag,text:res.text,ev:res.ev});
   }
   return out;
@@ -701,7 +815,7 @@ function renderInsights(){
   document.getElementById("insToggleTxt").textContent=insOpen?"분석·인사이트 접기":"분석·인사이트 보기";
   body.hidden=!insOpen;
   if(!insOpen) return;
-  const list=computeInsights(data.entries,todayDate());
+  const list=computeInsights(data.entries,todayDate(),data.bp);
   if(!list.length){ body.innerHTML='<div class="ins-empty">기록이 더 쌓이면 분석을 보여드릴게요</div>'; return; }
   if(insIdx>=list.length) insIdx=0;
   const item=v=>`<div class="ins-item"><span class="ins-tag">${v.tag}</span><div class="ins-text">${v.text}</div><div class="ins-ev">${v.ev}</div></div>`;
@@ -914,6 +1028,196 @@ function barsSVG(monthly,from){
   return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+svg+'</svg>';
 }
 
+/* ---------- 혈압 ---------- */
+// 저장: data.bp = [{id, t:"YYYY-MM-DDTHH:MM"(기기 시각), s:최고, d:최저, p:맥박, m:메모(선택)}]
+const BP_STAGES=[
+  {n:"정상",c:"rgb(4,120,87)"},{n:"주의",c:"rgb(202,138,4)"},{n:"고혈압 전단계",c:"rgb(234,88,12)"},
+  {n:"고혈압 1기",c:"rgb(220,38,38)"},{n:"고혈압 2기",c:"rgb(153,27,27)"}];
+// 대한고혈압학회 기준. 최고·최저 중 높은 단계를 따른다.
+function bpStage(s,d){
+  const a=s>=160?4:s>=140?3:s>=130?2:s>=120?1:0;
+  const b=d>=100?4:d>=90?3:d>=80?2:0;
+  return Math.max(a,b);
+}
+const BP_C1="#5B54E8", BP_C2="#0E8FA0";
+function bpDay(t){ return t.slice(0,10); }
+function bpMin(t){ return (+t.slice(11,13))*60+(+t.slice(14,16)); }
+function bpClean(r){
+  if(!r||typeof r!=="object") return null;
+  const n=v=>Number.isFinite(+v)&&v!==null&&v!==""?Math.round(+v):null;
+  const s=n(r.s), d=n(r.d), p=n(r.p);
+  if(s===null||d===null||p===null||!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(r.t)) return null;
+  const o={id:typeof r.id==="string"&&r.id?r.id:bpNewId(),t:r.t,s,d,p};
+  if(typeof r.m==="string"&&r.m.trim()) o.m=r.m.trim().slice(0,60);
+  return o;
+}
+function bpNewId(){ return "b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function bpAvgOf(a){
+  const f=k=>Math.round(a.reduce((x,r)=>x+r[k],0)/a.length);
+  return {s:f("s"),d:f("d"),p:f("p")};
+}
+// 같은 날, 첫 측정 후 10분 안에 다시 잰 값은 한 묶음(평균으로 표시). 원래 값은 items에 그대로 있다.
+function bpGroups(list){
+  const a=(list||[]).filter(r=>r&&typeof r.t==="string").sort((x,y)=>x.t<y.t?-1:x.t>y.t?1:0), out=[];
+  for(const r of a){
+    const g=out[out.length-1];
+    if(g&&bpDay(g.t)===bpDay(r.t)&&bpMin(r.t)-bpMin(g.t)<=10) g.items.push(r);
+    else out.push({t:r.t,items:[r]});
+  }
+  out.forEach(g=>{ Object.assign(g,bpAvgOf(g.items)); g.n=g.items.length; g.day=bpDay(g.t); g.stage=bpStage(g.s,g.d); });
+  return out;
+}
+function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const DOW=["일","월","화","수","목","금","토"];
+function bpWhen(t){ const d=insParse(bpDay(t)); return (d.getMonth()+1)+"/"+d.getDate()+"("+DOW[d.getDay()]+") "+t.slice(11,16); }
+function nowLocal(){
+  const t=new Date(), z=n=>String(n).padStart(2,"0");
+  return t.getFullYear()+"-"+z(t.getMonth()+1)+"-"+z(t.getDate())+"T"+z(t.getHours())+":"+z(t.getMinutes());
+}
+
+/* 입력 카드 */
+const bpEl={s:document.getElementById("bpS"),d:document.getElementById("bpD"),p:document.getElementById("bpP"),
+  t:document.getElementById("bpT"),m:document.getElementById("bpM"),err:document.getElementById("bpErr")};
+let bpEditId=null, bpTimeTouched=false;
+["s","d","p"].forEach(k=>bpEl[k].addEventListener("input",()=>{ bpEl[k].value=bpEl[k].value.replace(/[^0-9]/g,"").slice(0,3); bpEl.err.textContent=""; }));
+bpEl.t.addEventListener("input",()=>{ bpTimeTouched=true; });
+function bpReset(){
+  bpEditId=null; bpTimeTouched=false;
+  bpEl.s.value=bpEl.d.value=bpEl.p.value=bpEl.m.value=""; bpEl.t.value=nowLocal(); bpEl.err.textContent="";
+  document.getElementById("bpInTitle").textContent="혈압 입력";
+  document.getElementById("bpInSub").textContent="";
+  document.getElementById("bpSave").textContent="저장";
+  document.getElementById("bpActs").dataset.edit="0";
+}
+function bpEdit(id){
+  const r=data.bp.find(x=>x.id===id); if(!r) return;
+  bpEditId=id; bpTimeTouched=true;
+  bpEl.s.value=r.s; bpEl.d.value=r.d; bpEl.p.value=r.p; bpEl.t.value=r.t; bpEl.m.value=r.m||""; bpEl.err.textContent="";
+  document.getElementById("bpInTitle").textContent="혈압 수정";
+  document.getElementById("bpInSub").textContent=bpWhen(r.t);
+  document.getElementById("bpSave").textContent="수정 저장";
+  document.getElementById("bpActs").dataset.edit="1";
+  document.getElementById("bpInCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function bpDelete(id){
+  if(!confirm("이 혈압 기록을 삭제할까요?")) return;
+  data.bp=data.bp.filter(x=>x.id!==id); save();
+  if(bpEditId===id) bpReset();
+  renderBp(); renderInsights();
+}
+document.getElementById("bpSave").onclick=()=>{
+  const num=el=>/^\d{2,3}$/.test(el.value)?+el.value:null;
+  const s=num(bpEl.s), d=num(bpEl.d), p=num(bpEl.p), t=bpEl.t.value;
+  let msg="";
+  if(s===null||d===null||p===null) msg="최고·최저·맥박을 모두 숫자로 입력해 주세요.";
+  else if(s<70||s>250||d<40||d>150||s<=d) msg="최고·최저 값을 다시 확인해 주세요. (최고가 최저보다 커야 해요)";
+  else if(p<30||p>220) msg="맥박 값을 다시 확인해 주세요.";
+  else if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t)) msg="측정 시각을 입력해 주세요.";
+  if(msg){ bpEl.err.textContent=msg; return; }
+  const rec={id:bpEditId||bpNewId(),t,s,d,p}; const m=bpEl.m.value.trim(); if(m) rec.m=m;
+  if(bpEditId) data.bp=data.bp.map(x=>x.id===bpEditId?rec:x); else data.bp.push(rec);
+  save(); bpReset(); renderBp(); renderInsights();
+};
+document.getElementById("bpDel").onclick=()=>{ if(bpEditId) bpDelete(bpEditId); };
+document.getElementById("bpCancel").onclick=bpReset;
+// 시각을 건드리지 않았다면, 앱을 다시 볼 때 '지금'으로 새로 맞춘다
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&!bpTimeTouched&&!bpEditId) bpEl.t.value=nowLocal(); });
+
+/* 통계 카드: 체중 카드의 기간 선택(period)을 그대로 따른다 */
+let bpListAll=false;
+function bpWindow(first){ // first: 첫 혈압 기록 날짜(Date) 또는 null
+  const now=todayDate(); let len=period;
+  if(period===0) len=first?Math.round((now-first)/864e5)+1:31;
+  let days=[]; for(let i=len-1;i>=0;i--){ const dt=dayAt(now,-i); days.push({dt,k:keyOfDate(dt)}); }
+  if(period>31&&first){ const f=days.filter(d=>d.dt>=first); if(f.length) days=f; }
+  return days;
+}
+const PENCIL='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>';
+const TRASH='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+function stageDot(st){ return '<span class="stage"><i style="background:'+BP_STAGES[st].c+'"></i></span>'; }
+function bpRowHTML(o,id,tag){ // o: {t,s,d,p,stage,m}
+  const btns=id?'<button class="ibtn" data-act="edit" data-id="'+id+'" aria-label="수정">'+PENCIL+'</button><button class="ibtn" data-act="del" data-id="'+id+'" aria-label="삭제">'+TRASH+'</button>':"";
+  const meta=[bpWhen(o.t),BP_STAGES[o.stage].n,tag,o.m?esc(o.m):""].filter(Boolean).join(" · ");
+  return '<div class="bp-row">'+stageDot(o.stage)+'<div class="mid"><div class="big">'+o.s+'/'+o.d+'<small>맥박 '+o.p+'</small></div><div class="meta">'+meta+'</div></div>'+btns+'</div>';
+}
+function renderBp(){
+  const all=bpGroups(data.bp);
+  const first=all.length?insParse(all[0].day):null;
+  const days=bpWindow(first), from=days[0].k;
+  const vis=all.filter(g=>g.day>=from);
+  const lab=PERIOD_LABEL[period];
+  setText("bpLabAvg",lab+" 평균");
+  setText("bpSub",lab+" · "+vis.length+"회 기록");
+  const last=all[all.length-1];
+  setText("bpLast",last?last.s+"/"+last.d:"–");
+  const av=vis.length?bpAvgOf(vis):null;
+  setText("bpAvg",av?av.s+"/"+av.d:"–");
+  setText("bpPulse",av?av.p+'<small> bpm</small>':"–");
+  document.getElementById("bpStageLine").innerHTML=last?'<span class="stage"><i style="background:'+BP_STAGES[last.stage].c+'"></i>'+BP_STAGES[last.stage].n+'</span> <span style="color:var(--sub);font-weight:500">· '+bpWhen(last.t)+' 측정</span>':'<span style="color:var(--sub);font-weight:500">아직 혈압 기록이 없어요</span>';
+  const box=document.getElementById("bpBox"), lg=document.getElementById("bpLegend");
+  if(!vis.length){ box.innerHTML='<div class="empty-msg">이 기간에 혈압 기록이 없어요.</div>'; lg.innerHTML=""; }
+  else { box.innerHTML=bpChart(all,vis,days); lg.innerHTML=
+    '<span><i class="ln" style="border-color:'+BP_C1+'"></i>최고</span><span><i class="ln" style="border-color:'+BP_C2+'"></i>최저</span>'+
+    '<span><i class="ln dash" style="border-color:#8A8F9E"></i>7일 평균</span>'; }
+  // 기록 목록(최신순). 10분 안에 다시 잰 묶음은 평균 한 줄 + 원래 값 줄들
+  const rows=vis.slice().reverse(), shown=bpListAll?rows:rows.slice(0,5);
+  let h="";
+  shown.forEach(g=>{
+    if(g.n===1){ const r=g.items[0]; h+=bpRowHTML({t:r.t,s:r.s,d:r.d,p:r.p,stage:g.stage,m:r.m},r.id,""); }
+    else{
+      h+=bpRowHTML({t:g.t,s:g.s,d:g.d,p:g.p,stage:g.stage},null,"10분 안 "+g.n+"회 평균");
+      h+='<div class="bp-orig">'+g.items.map(r=>bpRowHTML({t:r.t,s:r.s,d:r.d,p:r.p,stage:bpStage(r.s,r.d),m:r.m},r.id,"")).join("")+'</div>';
+    }
+  });
+  if(rows.length>5) h+='<button class="bp-more" id="bpMore">'+(bpListAll?"접기":"전체 "+rows.length+"건 보기")+'</button>';
+  document.getElementById("bpList").innerHTML=h||'<div class="empty-msg" style="padding:var(--sp-2) 0">기록이 없어요.</div>';
+}
+document.getElementById("bpList").addEventListener("click",e=>{
+  if(e.target.closest("#bpMore")){ bpListAll=!bpListAll; renderBp(); return; }
+  const b=e.target.closest("button[data-act]"); if(!b) return;
+  if(b.dataset.act==="edit") bpEdit(b.dataset.id); else bpDelete(b.dataset.id);
+});
+function bpChart(all,vis,days){
+  const W=340,H=176,padL=36,padR=10,top=16,bottom=H-30,iw=W-padL-padR,ih=bottom-top, n=days.length;
+  const idx={}; days.forEach((d,i)=>{ idx[d.k]=i; });
+  const X=g=>padL+iw*(idx[g.day]+bpMin(g.t)/1440)/n;
+  // 7일 평균: 그 날을 포함해 앞 7일(달력 기준) 묶음 평균. 기간 앞쪽 기록도 계산에 쓴다.
+  const ma=vis.map(g=>{
+    const a=all.filter(o=>{ const df=insDiff(o.day,g.day); return df>=0&&df<=6&&o.t<=g.t; });
+    const v=bpAvgOf(a); const f=k=>a.reduce((x,r)=>x+r[k],0)/a.length;
+    return {x:X(g),s:f("s"),d:f("d")};
+  });
+  const vals=[]; vis.forEach(g=>{ vals.push(g.s,g.d); });
+  let lo=Math.min(...vals), hi=Math.max(...vals);
+  const rng=hi-lo, step=rng<=40?10:rng<=100?20:40;
+  lo=Math.floor((lo-4)/step)*step; hi=Math.ceil((hi+4)/step)*step;
+  const Y=v=>top+ih*(1-(v-lo)/(hi-lo));
+  let svg="";
+  for(let v=lo;v<=hi;v+=step){
+    svg+='<line x1="'+padL+'" y1="'+Y(v).toFixed(1)+'" x2="'+(W-padR)+'" y2="'+Y(v).toFixed(1)+'" stroke="#EEF0F6" stroke-width="1"/>'+
+         '<text x="'+(padL-6)+'" y="'+(Y(v)+3.5).toFixed(1)+'" text-anchor="end" font-size="11" fill="#9AA0B8" font-weight="500">'+v+'</text>';
+  }
+  const path=(pts)=>pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join("");
+  const line=(pts,c,w,dash)=>pts.length>1?'<path d="'+path(pts)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="4 4" opacity=".75"':"")+' stroke-linecap="round" stroke-linejoin="round"/>':"";
+  svg+=line(ma.map(m=>[m.x,Y(m.s)]),BP_C1,2,true)+line(ma.map(m=>[m.x,Y(m.d)]),BP_C2,2,true);
+  svg+=line(vis.map(g=>[X(g),Y(g.s)]),BP_C1,2.4)+line(vis.map(g=>[X(g),Y(g.d)]),BP_C2,2.4);
+  vis.forEach(g=>{
+    svg+='<circle cx="'+X(g).toFixed(1)+'" cy="'+Y(g.s).toFixed(1)+'" r="3.5" fill="'+BP_C1+'" stroke="#fff" stroke-width="2"/>'+
+         '<circle cx="'+X(g).toFixed(1)+'" cy="'+Y(g.d).toFixed(1)+'" r="3.5" fill="'+BP_C2+'" stroke="#fff" stroke-width="2"/>';
+  });
+  // 가장 최근 값만 숫자로 표시
+  const L=vis[vis.length-1], lx=Math.min(X(L),W-padR-8);
+  const tx=(v,y,c)=>'<text x="'+lx.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2437" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+v+'</text>';
+  svg+=tx(L.s,Y(L.s)-8)+tx(L.d,Y(L.d)+16);
+  [[0,"start",padL],[Math.floor((n-1)/2),"middle",null],[n-1,"end",W-padR]].forEach(([i,an,fx],j,arr)=>{
+    if(j===1&&n<3) return;
+    const dt=days[i].dt, x=fx!==null?fx:padL+iw*(i+.5)/n;
+    svg+='<text x="'+x.toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+an+'" font-size="11" fill="#9AA0B8" font-weight="500">'+(dt.getMonth()+1)+"/"+dt.getDate()+'</text>';
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="혈압 그래프: 최고·최저와 7일 평균">'+svg+'</svg>';
+}
+bpReset();
+
 /* ---------- 네비게이션 ---------- */
 document.getElementById("prevBtn").onclick=()=>{ view.setMonth(view.getMonth()-1); renderCalendar(); };
 document.getElementById("nextBtn").onclick=()=>{ view.setMonth(view.getMonth()+1); renderCalendar(); };
@@ -948,6 +1252,11 @@ document.getElementById("fileInput").onchange=e=>{
       const obj=JSON.parse(r.result);
       if(obj&&obj.entries){
         data.entries=Object.assign(data.entries,obj.entries);
+        if(Array.isArray(obj.bp)){ // 혈압은 id가 같으면 백업 값으로, 없으면 추가
+          const map=new Map(data.bp.map(r=>[r.id,r]));
+          obj.bp.map(bpClean).filter(Boolean).forEach(r=>map.set(r.id,r));
+          data.bp=[...map.values()];
+        }
         save(); renderCalendar(); renderChart();
         alert("복원 완료! 기록을 불러왔어요.");
       } else alert("올바른 백업 파일이 아니에요.");
@@ -1036,9 +1345,11 @@ document.getElementById("undoImpBtn").onclick=()=>{
   let b=null; try{ b=JSON.parse(localStorage.getItem(BACKUP_KEY)); }catch(e){}
   if(!b){ alert("되돌릴 가져오기 기록이 없어요."); return; }
   if(!confirm("마지막 가져오기 직전 상태로 되돌릴까요?\n그 뒤에 입력한 기록도 함께 사라지고, 되돌리기는 한 번만 할 수 있어요.")) return;
+  const keepBp=data.bp;
   if(b.raw===null) localStorage.removeItem(KEY); else localStorage.setItem(KEY,b.raw);
   localStorage.removeItem(BACKUP_KEY);
-  data=load(); renderCalendar(); renderChart();
+  data=load(); data.bp=keepBp; data.bpSeeded=1; save(); // 혈압 기록은 되돌리기와 상관없이 그대로 둔다
+  renderCalendar(); renderChart();
   alert("가져오기 전 상태로 되돌렸어요.");
 };
 
@@ -1130,9 +1441,11 @@ document.getElementById("shiftUndoBtn").onclick=()=>{
   let b=null; try{ b=JSON.parse(localStorage.getItem(SHIFT_BACKUP_KEY)); }catch(e){}
   if(!b){ alert("되돌릴 옮기기 기록이 없어요."); return; }
   if(!confirm("옮기기 직전 상태로 되돌릴까요?\n그 뒤에 입력한 기록도 함께 사라져요.")) return;
+  const keepBp=data.bp;
   if(b.raw===null) localStorage.removeItem(KEY); else localStorage.setItem(KEY,b.raw);
   localStorage.removeItem(SHIFT_BACKUP_KEY); localStorage.removeItem(SHIFT_DONE_KEY);
-  data=load(); renderCalendar(); renderChart(); paintShift();
+  data=load(); data.bp=keepBp; data.bpSeeded=1; save(); // 혈압 기록은 그대로 둔다
+  renderCalendar(); renderChart(); paintShift();
   alert("옮기기 전 상태로 되돌렸어요. 이제 다시 옮길 수 있어요.");
 };
 paintBasisSub(); paintShift();
